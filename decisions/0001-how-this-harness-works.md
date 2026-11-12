@@ -20,7 +20,9 @@ thêm được gì người ngồi cạnh không thấy.
    - **ASK**: sửa luật/config (`linters/`, `scripts/verify.sh`, `scripts/gates.sh`, `.claude/*`,
      config của tsc/biome/eslint/vitest) — người duyệt tại chỗ.
    - **ALLOW**: còn lại.
-2. **Hook PostToolUse** format file vừa sửa và quét secret; chỉ góp ý, không chặn.
+2. ~~**Hook PostToolUse** format file vừa sửa và quét secret; chỉ góp ý, không chặn.~~
+   **Gỡ 2026-11-05**: chạy lại format + quét secret sau mỗi lần ghi làm phiên chậm (cùng lý do
+   ADR-0040 của repo erp). Format và `security` vẫn chạy trong `scripts/verify.sh`.
 3. **`scripts/verify.sh`** là lệnh kiểm duy nhất, chạy tay trước khi báo xong. Gate nằm ở
    `scripts/gates.sh`.
 4. **Không** hook Stop, **không** git hook, **không** CI, **không** prover.
@@ -29,5 +31,5 @@ thêm được gì người ngồi cạnh không thấy.
 
 - Được: không chặn giữa chừng, sửa config chỉ cần một cú bấm, cài trong vài giây.
 - Mất: không có chốt lúc commit; không gì tự chạy `verify.sh`; ASK phụ thuộc người đọc prompt.
-- Giảm thiểu: `CLAUDE.md` và SessionStart nhắc chạy `verify.sh`; PostToolUse quét secret mỗi lần agent
-  sửa file. Khi repo có người thứ hai thì thêm CI chạy `sh scripts/verify.sh`.
+- Giảm thiểu: `CLAUDE.md` và SessionStart nhắc chạy `verify.sh`; ~~PostToolUse quét secret mỗi lần agent
+  sửa file~~ (gỡ 2026-11-05, xem mục 2). Khi repo có người thứ hai thì thêm CI chạy `sh scripts/verify.sh`.

@@ -100,5 +100,5 @@ và không có surprise dependency / breaking change nào bị bỏ qua.
 - `node linters/<rule>.mjs <file>` — chạy một luật trên một file.
 - **Không** đọc/sửa `.env*`, key, credential. (PreToolUse **DENY**.)
 - **Không** sửa config lint/test/hook để dập lỗi. (PreToolUse **ASK** — chỉ xin khi chính người muốn đổi luật.)
-- **Không** hardcode secret hay log PII. (`linters/security.mjs`; PostToolUse báo ngay sau mỗi lần sửa.)
+- **Không** hardcode secret hay log PII. (`linters/security.mjs`, chạy trong `scripts/verify.sh`.)
 - Gate đỏ thì sửa **code**; luật sai thì sửa **luật** (kèm 1 dòng lý do trong `decisions/` hoặc `TODO.md`).

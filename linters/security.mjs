@@ -64,8 +64,8 @@ const RULES = [
 
 // ---- Multi-line rule: PII reaching a log / telemetry sink ---------------------------------------
 //
-// WHY THIS IS NOT A PER-LINE RULE. `post_tool_use.sh` runs `biome format --write` on the edited
-// file BEFORE calling this linter. Formatting wraps a long call across lines:
+// WHY THIS IS NOT A PER-LINE RULE. `biome format --write` (editor, `pnpm format`, or the
+// PostToolUse hook earlier bundles ran) wraps a long call across lines before this linter sees it:
 //
 //     console.log('user', { phone: u.phone })   ->   console.log('user', {
 //                                                      phone: u.phone,
@@ -152,7 +152,7 @@ for (const file of files) {
     if (isComment(lines[at])) continue;
     // The marker counts ANYWHERE in the window, not only on the anchor line. The finding is
     // anchored to the line the SINK starts on, but an author writes the marker next to the FIELD —
-    // and `biome format --write`, which post_tool_use.sh runs BEFORE this linter, moves it there
+    // and `biome format --write`, whenever it runs before this linter, moves it there
     // anyway when it breaks a long call across lines. Requiring it on the anchor line makes the
     // hatch stop working the moment the formatter reflows the call: the same trap that forced the
     // 3-line window in the first place, mirrored onto the suppression.

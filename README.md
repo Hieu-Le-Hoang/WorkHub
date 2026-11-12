@@ -10,7 +10,6 @@ chế ở chỗ không undo được.
 .claude/settings.json      đăng ký hook + permissions.deny cho file secret
 .claude/hooks/
   pre_tool_use.mjs         DENY secret · lệnh hủy diệt · pipe-to-shell — ASK khi sửa config/luật
-  post_tool_use.mjs        format file vừa sửa + quét secret, góp ý cho agent (không chặn)
   session_start.sh         đầu phiên: branch, 5 commit gần nhất, phần đầu TODO.md
 scripts/verify.sh          chạy toàn bộ gate — agent/người chạy TAY trước khi báo xong
 scripts/gates.sh           danh sách gate (sửa file này khi gate không hợp dự án)

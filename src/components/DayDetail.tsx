@@ -10,6 +10,7 @@ import {
     updateChamCongTime
 } from '@/services/dataverse';
 import { HINH_THUC_MAP, DEFAULT_HINH_THUC, REGISTRATION_TYPES } from '@/constants/registrationConstants';
+import { LeaveBalanceBox } from '@/components/LeaveBalanceBox';
 
 interface DayDetailProps {
     record: DayRecord | null;
@@ -265,18 +266,6 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
                                 </div>
                             </div>
 
-                            {(isTimeChanged || record.note !== ghiChu) && (
-                                <div className="detail-actions m-top-10">
-                                    <button
-                                        className="save-time-btn"
-                                        onClick={handleSaveTime}
-                                        disabled={isSubmitting}
-                                    >
-                                        {isSubmitting ? 'Đang lưu...' : '💾 Lưu thay đổi'}
-                                    </button>
-                                </div>
-                            )}
-
                             {isInsufficient && (
                                 <div className="warning-box m-top-12">
                                     <div className="insufficient-header">
@@ -285,6 +274,18 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
                                     {!record.registration && !isCreating && (
                                         <div className="action-hint">👉 Click bên dưới để đăng ký bù.</div>
                                     )}
+                                </div>
+                            )}
+
+                            {(isTimeChanged || record.note !== ghiChu) && (
+                                <div className="detail-actions">
+                                    <button
+                                        className="save-time-btn"
+                                        onClick={handleSaveTime}
+                                        disabled={isSubmitting}
+                                    >
+                                        {isSubmitting ? 'Đang lưu...' : '💾 Lưu thay đổi'}
+                                    </button>
                                 </div>
                             )}
 
@@ -352,6 +353,8 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
                                         {hinhThucOptions}
                                     </select>
                                 </div>
+
+                                <LeaveBalanceBox employeeId={employeeId} year={y} type={formData.type} />
 
                                 <div className="form-group-row">
                                     <div className="form-group">

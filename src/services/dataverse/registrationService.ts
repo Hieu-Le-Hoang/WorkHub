@@ -4,7 +4,7 @@
 
 import { dataverseConfig } from '@/config/authConfig';
 import { createFetchHeaders, createFetchHeadersWithAnnotations } from './common';
-import { PhieuDangKy, TeamRegistration } from './types';
+import { PhieuDangKy, TeamRegistration, LeaveBalance } from './types';
 import { formatDate } from '@/utils/workUtils';
 
 /**
@@ -194,6 +194,38 @@ export async function updatePhieuDangKy(
     } catch (e) {
         console.error("Exception updating registration:", e);
         return false;
+    }
+}
+
+/**
+ * Fetch số dư phép / WFH realtime từ bảng theo dõi phép năm (cr1bb_theodoiphepnam)
+ * Đây là nguồn mà flow copy sang phiếu đăng ký lúc tạo phiếu.
+ */
+export async function fetchLeaveBalance(
+    accessToken: string,
+    employeeId: string,
+    year: number
+): Promise<LeaveBalance | null> {
+    const filter = `statecode eq 0 and _cr1bb_nhanvien_value eq ${employeeId} and cr1bb_nam eq ${year}`;
+    const select = "cr1bb_songayphepconlaitoithanghientaithuctef,cr1bb_songaywfhconlainamnay";
+    const url = `${dataverseConfig.baseUrl}/cr1bb_theodoiphepnams?$filter=${encodeURIComponent(filter)}&$select=${select}&$top=1`;
+
+    try {
+        const response = await fetch(url, { headers: createFetchHeaders(accessToken) });
+        if (!response.ok) {
+            console.error("Error fetching leave balance:", response.status, await response.text());
+            return null;
+        }
+        const data = await response.json();
+        const row = data.value?.[0];
+        if (!row) return null;
+        return {
+            phepConLai: row.cr1bb_songayphepconlaitoithanghientaithuctef ?? null,
+            wfhConLai: row.cr1bb_songaywfhconlainamnay ?? null,
+        };
+    } catch (e) {
+        console.error("Error calling LeaveBalance API:", e);
+        return null;
     }
 }
 

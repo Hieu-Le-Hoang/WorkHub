@@ -80,6 +80,12 @@ export interface PhieuDangKy {
     statecode: number;
 }
 
+// Số dư phép / WFH realtime (bảng cr1bb_theodoiphepnam)
+export interface LeaveBalance {
+    phepConLai: number | null;   // cr1bb_songayphepconlaitoithanghientaithuctef
+    wfhConLai: number | null;    // cr1bb_songaywfhconlainamnay
+}
+
 export interface TeamRegistration extends PhieuDangKy {
     employeeName: string;
     employeeCode?: string;

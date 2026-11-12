@@ -3,6 +3,7 @@ import { TeamRegistration, updatePhieuDangKy, RegistrationType, ApprovalStatus, 
 import { useMsal } from '@azure/msal-react';
 import { Save } from 'lucide-react';
 import { utcToVnInputValue } from '@/lib/dateUtils';
+import { LeaveBalanceBox } from '@/components/LeaveBalanceBox';
 
 interface LeaveDetailModalProps {
     registration: TeamRegistration;
@@ -47,19 +48,14 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
         setProcessing(true);
         try {
             const token = await getAccessToken(instance, accounts[0]);
-            // Chỉ cập nhật trạng thái duyệt + lý do, KHÔNG gửi startDate/endDate
-            // để tránh lỗi lệch múi giờ (UTC → VN → UTC)
+            // Chỉ cập nhật trạng thái duyệt (crdfd_captrenduyet)
             const success = await updatePhieuDangKy(token, registration.crdfd_phieuangkyid, {
-                reason: editData.reason,
-                quanLyTructiep: editData.quanLyTructiep,
                 capTrenDuyet: Number(editData.capTrenDuyet),
             });
 
             if (success) {
                 onUpdateSuccess({
                     ...registration,
-                    crdfd_diengiai: editData.reason,
-                    crdfd_quanlytructiep: editData.quanLyTructiep,
                     crdfd_captrenduyet: Number(editData.capTrenDuyet),
                 });
                 onClose();
@@ -164,6 +160,12 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                                     title="Quản lý trực tiếp (Chỉ đọc)"
                                 />
                             </div>
+
+                            <LeaveBalanceBox
+                                employeeId={registration._crdfd_nhanvien_value}
+                                year={new Date(registration.crdfd_tungay).getFullYear()}
+                                type={registration.crdfd_loaiangky}
+                            />
 
                             <div className="form-group">
                                 <label className="block text-xs font-medium text-zinc-500 mb-1">Cấp trên duyệt</label>

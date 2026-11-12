@@ -1,24 +1,12 @@
 /**
  * Power Platform Service — via Dataverse API
- * Fetches canvas apps, flows, environments from Dataverse tables
+ * Fetches flows, environments from Dataverse tables (canvas apps: canvasAppService.ts)
  * NO additional scopes needed — uses existing Dataverse token
  */
 
 import { dataverseConfig, PP_ENV_ID } from "@/config/authConfig";
 
 // ── Types ──
-
-export interface CanvasApp {
-    id: string;
-    name: string;
-    displayName: string;
-    status: string;
-    appType: string;
-    owner: string;
-    lastModified: string;
-    playUrl: string;
-    createdTime: string;
-}
 
 export interface FlowDefinition {
     id: string;
@@ -50,41 +38,7 @@ export interface PPEnvironment {
     urlName: string;
 }
 
-// ── Canvas App Types ──
-const APP_TYPE_MAP: Record<number, string> = {
-    0: 'Canvas App',
-    1: 'Component Library',
-    2: 'Custom Page',
-    3: 'Unified App',
-};
-
 // ── API Calls ──
-
-export async function fetchCanvasApps(accessToken: string): Promise<CanvasApp[]> {
-    const url = `${dataverseConfig.baseUrl}/canvasapps?$select=canvasappid,displayname,name,status,canvasapptype,lastmodifiedtime,createdtime,appopenuri,_ownerid_value&$orderby=lastmodifiedtime desc&$top=100`;
-
-    const response = await fetch(url, {
-        headers: { "Authorization": `Bearer ${accessToken}`, "Accept": "application/json", "OData-MaxVersion": "4.0", "OData-Version": "4.0" },
-    });
-
-    if (!response.ok) {
-        console.warn('Canvas apps (Dataverse) fetch failed:', response.status);
-        return [];
-    }
-
-    const data = await response.json();
-    return (data.value || []).map((app: Record<string, unknown>) => ({
-        id: app.canvasappid as string,
-        name: app.name as string || '',
-        displayName: app.displayname as string || app.name as string || '',
-        status: app.status as string || 'Unknown',
-        appType: APP_TYPE_MAP[(app.canvasapptype as number) ?? -1] || 'Unknown',
-        owner: (app['_ownerid_value@OData.Community.Display.V1.FormattedValue'] as string) || '',
-        lastModified: app.lastmodifiedtime as string || '',
-        playUrl: app.appopenuri as string || '',
-        createdTime: app.createdtime as string || '',
-    }));
-}
 
 export async function fetchFlows(accessToken: string): Promise<{ flows: FlowDefinition[]; total: number }> {
     // category=5 = Modern Flow (Power Automate cloud flow)

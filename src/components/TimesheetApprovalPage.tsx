@@ -109,6 +109,8 @@ export const TimesheetApprovalPage: React.FC<TimesheetApprovalPageProps> = ({ em
 
     const pending = useMemo(() => rows.filter(r => !isApproved(r)), [rows]);
     const visible = filter === 'pending' ? pending : rows;
+    // Dòng của mình cũng theo tab: đã duyệt thì không hiện ở "Chưa duyệt"
+    const visibleOwn = filter === 'pending' ? ownRows.filter(r => !isApproved(r)) : ownRows;
 
     const toggle = (id: string) => {
         setSelected(prev => {
@@ -175,7 +177,7 @@ export const TimesheetApprovalPage: React.FC<TimesheetApprovalPageProps> = ({ em
                 </div>
             ) : (
                 <div className="list-view-table-wrapper">
-                    {visible.length === 0 && ownRows.length === 0 ? (
+                    {visible.length === 0 && visibleOwn.length === 0 ? (
                         <div className="list-view-empty-state">
                             <p>{filter === 'pending' ? 'Không còn bảng công chờ xác nhận. 🎉' : 'Không có bảng chấm công nào trong tháng này.'}</p>
                         </div>
@@ -203,7 +205,7 @@ export const TimesheetApprovalPage: React.FC<TimesheetApprovalPageProps> = ({ em
                                 </tr>
                             </thead>
                             <tbody>
-                                {[...visible, ...ownRows].map(r => {
+                                {[...visible, ...visibleOwn].map(r => {
                                     const approved = isApproved(r);
                                     const own = ownRows.includes(r);
                                     return (

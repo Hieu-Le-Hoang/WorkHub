@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { toast } from 'sonner';
 import { Check } from 'lucide-react';
@@ -62,6 +62,8 @@ export const TimesheetApprovalPage: React.FC<TimesheetApprovalPageProps> = ({ em
     const [filter, setFilter] = useState<'pending' | 'all'>('pending');
     const [selected, setSelected] = useState<Set<string>>(new Set());
     const [saving, setSaving] = useState(false);
+    // Chỉ nhận response của request mới nhất (đổi tháng nhanh / tự lùi tháng khi mở trang -> response cũ về sau ghi đè)
+    const requestIdRef = useRef(0);
 
     // Rule HR: ngày 1 hằng tháng xác nhận công tháng trước -> vào trang khi Header đang ở tháng hiện tại thì lùi 1 tháng
     useEffect(() => {
@@ -75,6 +77,8 @@ export const TimesheetApprovalPage: React.FC<TimesheetApprovalPageProps> = ({ em
 
     const loadData = useCallback(async () => {
         if (!isAuthenticated || !accounts[0] || !employeeId) return;
+        const requestId = ++requestIdRef.current;
+        const isLatest = () => requestId === requestIdRef.current;
         setLoading(true);
         try {
             const token = await getAccessToken(instance, accounts[0]);
@@ -82,16 +86,20 @@ export const TimesheetApprovalPage: React.FC<TimesheetApprovalPageProps> = ({ em
                 fetchTeamBangChamCong(token, employeeId, year, month),
                 fetchOwnBangChamCong(token, employeeId, year, month),
             ]);
+            if (!isLatest()) return;
             setRows(team);
             setOwnRows(own);
         } catch (e) {
+            if (!isLatest()) return;
             console.error(e);
             toast.error('Không tải được bảng chấm công.');
             setRows([]);
             setOwnRows([]);
         } finally {
-            setSelected(new Set());
-            setLoading(false);
+            if (isLatest()) {
+                setSelected(new Set());
+                setLoading(false);
+            }
         }
     }, [isAuthenticated, accounts, instance, employeeId, year, month]);
 

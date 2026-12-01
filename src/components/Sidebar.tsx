@@ -35,6 +35,7 @@ import {
     Calendar,
     FileText,
     DollarSign,
+    UserCheck,
     // Other
     PanelLeftClose,
     PanelLeft,
@@ -118,6 +119,7 @@ const navGroups: NavGroup[] = [
         icon: <Calendar size={16} />,
         items: [
             { path: ROUTES.PERSONAL_TIMESHEET, label: 'Timesheet', icon: <Calendar size={16} /> },
+            { path: ROUTES.PERSONAL_TIMESHEET_APPROVAL, label: 'Timesheet Approval', icon: <UserCheck size={16} /> },
             { path: ROUTES.PERSONAL_REGISTRATION, label: 'Registration', icon: <FileText size={16} /> },
             { path: ROUTES.PERSONAL_PAYMENT, label: 'Payment Request', icon: <DollarSign size={16} /> },
         ],

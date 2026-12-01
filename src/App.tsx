@@ -34,6 +34,7 @@ import { ROUTE_META, ROUTE_TO_MGMT_SUBVIEW, ROUTES } from '@/routes';
 
 // Lazy load heavy components
 const LeaveDashboard = lazy(() => import('@/components/LeaveDashboard').then(m => ({ default: m.LeaveDashboard })));
+const TimesheetApprovalPage = lazy(() => import('@/components/TimesheetApprovalPage').then(m => ({ default: m.TimesheetApprovalPage })));
 
 import { DayRecord, MonthSummary } from '@/types/types';
 import { calculateMonthSummary } from '@/utils/workUtils';
@@ -337,6 +338,14 @@ function App() {
                             <Route path={ROUTES.PERSONAL_TIMESHEET} element={<TimesheetPage />} />
                             <Route path={ROUTES.PERSONAL_REGISTRATION} element={<LeavePage mode="registration" />} />
                             <Route path={ROUTES.PERSONAL_PAYMENT} element={<LeavePage mode="dntt" />} />
+                            <Route
+                                path={ROUTES.PERSONAL_TIMESHEET_APPROVAL}
+                                element={
+                                    <Suspense fallback={<LoadingSpinner />}>
+                                        <TimesheetApprovalPage employeeId={employeeId} year={year} month={month} onMonthChange={handleMonthChange} />
+                                    </Suspense>
+                                }
+                            />
 
                             {/* Operations */}
                             <Route path={ROUTES.MGMT_DATA} element={<DataPage />} />

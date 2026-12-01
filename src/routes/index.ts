@@ -42,6 +42,7 @@ export const ROUTES = {
     PERSONAL_TIMESHEET: '/personal/timesheet',
     PERSONAL_REGISTRATION: '/personal/registration',
     PERSONAL_PAYMENT: '/personal/payment',
+    PERSONAL_TIMESHEET_APPROVAL: '/personal/timesheet-approval',
 } as const;
 
 /** Route metadata for header config */
@@ -83,6 +84,7 @@ export const ROUTE_META: Record<string, { title: string; showDateNav: boolean }>
     [ROUTES.PERSONAL_TIMESHEET]: { title: 'Timesheet', showDateNav: true },
     [ROUTES.PERSONAL_REGISTRATION]: { title: 'Registration', showDateNav: true },
     [ROUTES.PERSONAL_PAYMENT]: { title: 'Payment Request', showDateNav: true },
+    [ROUTES.PERSONAL_TIMESHEET_APPROVAL]: { title: 'Timesheet Approval', showDateNav: true },
 };
 
 /** Management sub-view type (used by ManagementView) */

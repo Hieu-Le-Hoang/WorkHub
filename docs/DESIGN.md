@@ -10,49 +10,74 @@ status: active
 # WorkHub Admin Page — Design Pattern
 
 > Template chuẩn cho tất cả admin/management pages trong WorkHub.
-> **Last Updated**: 2026-10-20
+> **Last Updated**: 2026-12-02
 
 ---
 
-## Surface Style — Gunmetal ✅ (2026-10-28)
+## Surface Style — Dark Glassmorphism ✅ (2026-12-02)
 
-> Nền xám lạnh gunmetal (B nhỉnh hơn R, ngả nhẹ về xanh để ăn với accent cyan), tông tối. Thay Natural Gray `#454545`/`#4f4f4f` (2026-10-20) vì nền xám tầm trung nhìn mờ, "xi măng".
-> Mọi màu nền/chữ lấy từ token trong `:root` (`src/index.css`) — **không hardcode** hex/rgba ngả xanh (`#e8f4ff`, `rgba(148,184,216,…)`, navy `#060d1f`…).
+> Kính mờ (frosted glass) trên nền **aurora gradient** navy → teal. Thay Gunmetal `#2c3036`/`#3a3f47` (2026-10-28) vì bề mặt xám đặc nhìn phẳng, đơn điệu.
+> Mọi màu nền/chữ lấy từ token trong `:root` (`src/index.css`) — **không hardcode** hex/rgba cho bề mặt. Bề mặt = trắng trong suốt (`rgba(255,255,255,α)`), KHÔNG dùng màu đặc — kính cần nhìn xuyên được xuống nền gradient.
 
-### Nền & chữ
+### Nền (aurora gradient)
+
+`.app` = nền base `linear-gradient(135deg, #0b1f36, #0c2a3d, #0a1830)` + 4 vệt sáng `radial-gradient` ở 4 góc (teal, blue, indigo, cyan). Lớp `.app::after` là orb trôi chậm (30s). Lưới cyberpunk `.app::before` đã tắt.
+
+### Bề mặt & chữ
 
 | Token | Giá trị | Dùng cho |
 |---|---|---|
-| `--bg-primary` | `#2c3036` | Nền ngoài cùng (page) |
-| `--sidebar-bg` / `--main-layout-bg` / `--bg-card` / `--bg-header` / `--item-bg` | `#3a3f47` | Sidebar, khung chính, card |
-| `--component-bg` / `--bg-hover` | `#464c55` | Box bên trong, hover |
-| `--bg-secondary` / `--bg-input` | `rgba(44,48,54,.6)` / `.8` | Lớp mờ, input |
-| `--text-primary` | `#f5f5f5` | Chữ chính |
-| `--text-secondary` | `#d4d4d4` | Chữ phụ, menu sidebar |
-| `--text-muted` | `#c2c2c2` | Chữ mờ, label, group header (contrast ≥ 4.5:1 trên `#3a3f47`) |
-| `--border` / `--border-cell` | `rgba(255,255,255,.08)` | Viền trung tính (divider, ô lưới) |
+| `--bg-primary` | `#0a1628` | Nền fallback (page) |
+| `--sidebar-bg` | `rgba(255,255,255,.06)` | Sidebar |
+| `--main-layout-bg` | `rgba(255,255,255,.035)` | Khung chính |
+| `--bg-card` / `--component-bg` | `rgba(255,255,255,.07)` | Card, box bên trong |
+| `--item-bg` / `--bg-header` | `.05` / `.06` | Item, header |
+| `--bg-hover` | `rgba(255,255,255,.12)` | Hover |
+| `--bg-secondary` | `rgba(255,255,255,.04)` | Lớp mờ |
+| `--bg-input` | `rgba(6,14,28,.45)` | Input / search — kính **tối** để chữ nhập nổi |
+| `--text-primary` | `#f1f6fb` | Chữ chính |
+| `--text-secondary` | `#d3dee8` | Chữ phụ, menu sidebar |
+| `--text-muted` | `#a9bccc` | Chữ mờ, label, group header |
+| `--border` / `--border-cell` | `rgba(255,255,255,.1)` / `.08` | Viền trung tính (divider, ô lưới) |
 | `--accent-primary` | `#22d3ee` (cyan) | Accent — giữ nguyên |
+
+`--glass-opacity: 1` (độ trong đã nằm sẵn trong alpha của token), `--glass-blur: 22px`. Sidebar / main-layout / header thêm `saturate(140%)` cho màu nền xuyên qua tươi hơn.
 
 ### Viền + đổ bóng card/panel
 
 | Token | Giá trị |
 |---|---|
-| `--border-card` | `rgba(34,211,238,0.35)` — viền cyan mảnh |
-| `--shadow-raised` | `0 6px 20px rgba(0,0,0,.28), 0 1px 3px rgba(0,0,0,.2), inset 0 1px 0 rgba(255,255,255,.06)` |
+| `--border-card` | `rgba(255,255,255,0.14)` — viền trắng mảnh |
+| `--shadow-raised` | `0 8px 24px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.14)` — highlight mép trên = "cạnh kính" |
 
 - **Áp tự động** qua rule "PRIORITY FIX #1" cuối `index.css`: mọi class chứa chữ `card` + các panel `.calendar`, `.work-summary`, `.table-wrapper`, `.list-view-table-wrapper`, `.billing-section`.
 - Panel/section mới cần viền + bóng → thêm selector vào rule đó, hoặc tự dùng `border: 1px solid var(--border-card); box-shadow: var(--shadow-raised);`.
-- Hover card có thể đậm hơn: viền `rgba(34,211,238,.55)` + bóng `0 8px 24px rgba(0,0,0,.34)` (xem `.qa-card:hover`).
+- Hover card (block **GLASS THEME** cuối `index.css`): nhấc `translateY(-2px)`, viền `rgba(255,255,255,.24)`, bóng `0 14px 32px rgba(0,0,0,.3)`.
+
+### Điểm nhấn (block GLASS THEME cuối `index.css`)
+
+| Thành phần | Style |
+|---|---|
+| CTA button | Gradient `#0891b2 → #2563eb`, chữ trắng, bóng xanh mềm — không dùng chữ tối trên cyan |
+| Nav active (sidebar) | Pill kính gradient cyan→blue `.22`, chữ trắng, không glow |
+| Section title | Chữ trắng `.72`, không `text-shadow`; thanh trái gradient `#5eead4 → #3b82f6` |
+| Input focus | Viền `rgba(94,234,212,.55)` + ring `3px rgba(94,234,212,.15)` |
+| Đã bỏ | Neon glow, góc "circuit" nhấp nháy, lưới nền |
 
 ### Bo góc
 
 | Cấp | Token | Giá trị | Áp cho |
 |---|---|---|---|
-| Card | `--radius-card` | `12px` | `.billing-stat-card`, `.qa-card`, `.stat-strip`, `.billing-section`, card nhỏ |
-| Panel / khung lớn | `--radius-full` | `16px` | `.calendar`, `.work-summary`, `.table-wrapper`, `.list-view-table-wrapper`, `.sidebar`, `.main-layout` |
-| Button / input | — | `8px` | Nút, ô search, tab |
+| Card | `--radius-card` | `16px` | `.billing-stat-card`, `.qa-card`, `.stat-strip`, `.billing-section`, card nhỏ |
+| Panel / khung lớn | `--radius-full` | `20px` | `.calendar`, `.work-summary`, `.table-wrapper`, `.list-view-table-wrapper`, `.sidebar`, `.main-layout` |
+| Button / input | — | `10px` | Nút, ô search, tab |
 
-Luôn dùng token, không hardcode `10px` / `20px`.
+Card/panel luôn dùng token, không hardcode.
+
+### ⚠️ Lưu ý khi dùng kính
+
+- **Modal / dropdown**: nền `--bg-card` trong suốt → luôn cần overlay tối phía sau hoặc tự thêm `backdrop-filter`, nếu không chữ bị lẫn với nội dung bên dưới.
+- **Hiệu năng**: `backdrop-filter` tốn GPU — không lồng quá nhiều lớp blur trong danh sách dài (bảng ảo, list hàng trăm item).
 
 ### Panel phụ bên trong page (vd tree bên trái Reports)
 

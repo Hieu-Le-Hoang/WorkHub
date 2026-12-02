@@ -27,16 +27,16 @@
 :root {
   --base-font-size: 16px;
   --heading-font-size: 20px;
-  /* Default: Gunmetal (cool gray) */
-  --bg-primary: #2c3036;
-  --bg-secondary: rgba(44, 48, 54, 0.6);
-  --bg-card: #3a3f47;
-  --bg-hover: #464c55;
-  --bg-header: #3a3f47;
+  /* Default: Glassmorphism (navy-teal nền + kính trắng mờ) — xem docs/DESIGN.md › Surface Style */
+  --bg-primary: #0a1628;
+  --bg-secondary: rgba(255, 255, 255, 0.04);
+  --bg-card: rgba(255, 255, 255, 0.07);
+  --bg-hover: rgba(255, 255, 255, 0.12);
+  --bg-header: rgba(255, 255, 255, 0.06);
 
-  --text-primary: #f5f5f5;
-  --text-secondary: #d4d4d4;
-  --text-muted: #c2c2c2;
+  --text-primary: #f1f6fb;
+  --text-secondary: #d3dee8;
+  --text-muted: #a9bccc;
 
   /* Cyan Neon Accent */
   --accent-primary: #22d3ee;
@@ -48,20 +48,19 @@
   --warning: #f59e0b;
   --danger: #ef4444;
 
-  --radius-full: 16px;
-  --radius-card: 12px;
-  --glass-opacity: 0.82;
-  --glass-blur: 16px;
+  --radius-full: 20px;
+  --radius-card: 16px;
+  --glass-opacity: 1;
+  --glass-blur: 22px;
   --border-opacity: 0.1;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
 
-  --shadow: 0 8px 32px rgba(0, 0, 0, 0.6);
+  --shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
   /* Card nổi khỏi nền — dùng chung cho mọi card/panel */
   --shadow-raised:
-    0 6px 20px rgba(0, 0, 0, 0.28),
-    0 1px 3px rgba(0, 0, 0, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  --border-card: rgba(34, 211, 238, 0.35);
+    0 8px 24px rgba(0, 0, 0, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --border-card: rgba(255, 255, 255, 0.14);
   --shadow-glow: 0 0 24px rgba(34, 211, 238, 0.15);
   --glass: color-mix(in srgb, var(--bg-card), transparent calc(100% - var(--glass-opacity) * 100%));
   --sidebar-glass: color-mix(in srgb, var(--sidebar-bg), transparent calc(100% - var(--glass-opacity) * 100%));
@@ -70,15 +69,15 @@
   --item-glass: color-mix(in srgb, var(--item-bg), transparent calc(100% - var(--glass-opacity) * 100%));
   --overlay-bg: rgba(0, 0, 0, 0.5);
 
-  --sidebar-bg: #3a3f47;
-  --main-layout-bg: #3a3f47;
-  --component-bg: #464c55;
-  --item-bg: #3a3f47;
+  --sidebar-bg: rgba(255, 255, 255, 0.06);
+  --main-layout-bg: rgba(255, 255, 255, 0.035);
+  --component-bg: rgba(255, 255, 255, 0.07);
+  --item-bg: rgba(255, 255, 255, 0.05);
   --bg-calendar: var(--component-bg);
   --bg-cell: var(--item-bg);
-  --bg-off-day: rgba(58, 63, 71, 0.5);
+  --bg-off-day: rgba(255, 255, 255, 0.02);
   --border-cell: rgba(255, 255, 255, 0.08);
-  --bg-input: rgba(44, 48, 54, 0.8);
+  --bg-input: rgba(6, 14, 28, 0.45);
 }
 
 * {
@@ -124,14 +123,16 @@ h1, h2, h3 {
   flex-direction: row;
   background-color: var(--bg-primary);
   background-image:
-    /* Cyan orb — top-left */
-    radial-gradient(ellipse 55% 45% at 0% 5%,  rgba(34, 211, 238, 0.18) 0%, transparent 70%),
-    /* Blue orb — top-right */
-    radial-gradient(ellipse 40% 35% at 100% 0%, rgba(56, 139, 253, 0.14) 0%, transparent 65%),
-    /* Purple orb — bottom-right */
-    radial-gradient(ellipse 50% 45% at 100% 100%, rgba(124, 58, 237, 0.12) 0%, transparent 65%),
-    /* Subtle cyan — bottom-left */
-    radial-gradient(ellipse 35% 30% at 0% 100%, rgba(34, 211, 238, 0.08) 0%, transparent 60%);
+    /* Teal glow — top-left */
+    radial-gradient(ellipse 60% 50% at 0% 0%,  rgba(20, 184, 166, 0.38) 0%, transparent 70%),
+    /* Blue glow — top-right */
+    radial-gradient(ellipse 50% 45% at 100% 0%, rgba(59, 130, 246, 0.32) 0%, transparent 65%),
+    /* Indigo glow — bottom-right */
+    radial-gradient(ellipse 55% 50% at 100% 100%, rgba(99, 102, 241, 0.26) 0%, transparent 65%),
+    /* Cyan glow — bottom-left */
+    radial-gradient(ellipse 45% 40% at 0% 100%, rgba(34, 211, 238, 0.22) 0%, transparent 60%),
+    /* Base navy → teal */
+    linear-gradient(135deg, #0b1f36 0%, #0c2a3d 45%, #0a1830 100%);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -6013,5 +6014,139 @@ table.billing-table tr {
 .reports-item:hover:not(.active) {
   background: rgba(34, 211, 238, 0.04) !important;
   color: var(--text-primary) !important;
+}
+
+/* ============================================================
+   GLASS THEME — hạ tông neon/cyberpunk xuống kính mờ mềm
+   Đặt cuối cùng để thắng các PRIORITY FIX phía trên
+   ============================================================ */
+
+/* Bỏ lưới cyberpunk, giữ orb trôi nhưng chậm hơn */
+.app::before {
+  display: none;
+}
+.app::after {
+  animation-duration: 30s;
+}
+
+/* Panel kính: blur mạnh + viền sáng mảnh + highlight mép trên */
+.sidebar,
+.main-layout,
+.header {
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+/* Tắt góc "circuit" nhấp nháy */
+.billing-stat-card::before,
+.billing-stat-card::after,
+.sidebar::before {
+  display: none !important;
+}
+
+/* Card: kính mờ + hover nhấc nhẹ */
+[class*="card"]:not(.theme-btn):not(.nav-item):not(.calendar-day):not([class*="card-"]) {
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+[class*="card"]:not(.theme-btn):not(.nav-item):not(.calendar-day):not([class*="card-"]):hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.24) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+
+/* Section title: bỏ glow, chữ trắng mờ */
+[class*="section-header"],
+[class*="section-title"],
+[class*="panel-title"],
+[class*="group-header"] h2,
+[class*="group-header"] h3 {
+  color: rgba(255, 255, 255, 0.72) !important;
+  text-shadow: none !important;
+}
+[class*="section-title"]::before,
+[class*="panel-title"]::before {
+  background: linear-gradient(180deg, #5eead4, #3b82f6);
+  box-shadow: none;
+}
+
+/* Page header: trắng sạch, không glow */
+.health-page > h1,
+.health-page > h2,
+[class*="page"] > h1,
+[class*="page"] > h2,
+[class*="content"] > h1,
+[class*="content"] > h2 {
+  color: var(--text-primary) !important;
+  text-shadow: none !important;
+}
+
+/* CTA button: gradient teal → blue, chữ trắng, bóng mềm */
+[class*="bg-cyan"][role="button"],
+button:has(> svg + span) {
+  background: linear-gradient(135deg, #0891b2 0%, #2563eb 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.18) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  border-radius: 10px;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.2) !important;
+}
+[class*="bg-cyan"][role="button"]:hover,
+button:has(> svg + span):hover {
+  filter: brightness(1.08);
+  box-shadow: 0 8px 22px rgba(37, 99, 235, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+
+/* Sidebar nav: hover trắng mờ, active = pill kính sáng */
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  border-color: transparent !important;
+}
+.nav-item.active {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(59, 130, 246, 0.22)) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  color: #fff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
+  text-shadow: none !important;
+}
+
+/* Input / search: kính tối, focus viền sáng */
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  border-radius: 10px;
+}
+input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  border-color: rgba(94, 234, 212, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.15) !important;
+  outline: none;
+}
+
+/* Bảng: header kính, hover row trắng mờ */
+.billing-table thead th,
+.list-view-table thead th {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+.billing-table tbody tr:hover,
+.list-view-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Scrollbar mảnh, trong suốt */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.16);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 

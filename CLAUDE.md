@@ -87,7 +87,7 @@ và không có surprise dependency / breaking change nào bị bỏ qua.
 ---
 
 ## 6. Mọi thứ nằm ở đâu
-- **Code ứng dụng** (Vite + React + TS): `src/` — `components/` · `src/routes/index.ts` (khai route) · `services/` · `hooks/` · `context/` · `config/` (MSAL `authConfig.ts`) · `lib/` · `utils/` · `types/` · `constants/` · `styles/`.
+- **Code ứng dụng** (Vite + React + TS): `src/` — `components/` · `src/routes/index.ts` (khai route) · `services/` · `hooks/` · `config/` (MSAL `authConfig.ts`) · `lib/` · `utils/` · `types/` · `constants/`.
 - **Tài liệu dự án**: `PROJECT.md` (tổng quan, review định kỳ) · `WorkHub_Spec.md` (spec) · `docs/DESIGN.md` (design rules) · `index.md` · `log.md`.
 - **Quyết định**: `decisions/NNNN-*.md` (ADR). Đọc trước khi đổi kiến trúc.
 - **Luật riêng của dự án**: `linters/` — luật viết thành script chạy được.

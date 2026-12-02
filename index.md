@@ -36,9 +36,6 @@ Chào mừng anh Hiếu Lê đến với hệ thống tài liệu chuẩn OKF c�
     - 📄 [authConfig.ts](./src/config/authConfig.ts) - Định nghĩa Client ID, Tenant, Scopes
   - 📁 [routes/](./src/routes/) - Khởi tạo constants cho Router và Route Meta
   - 📁 [types/](./src/types/) - Định nghĩa TypeScript interfaces
-  - 📁 [context/](./src/context/) - React context providers
   - 📁 [lib/](./src/lib/) - Các hàm thư viện bổ trợ (dateUtils.ts...)
-  - 📁 [styles/features/](./src/styles/features/) - Slot chuẩn bị cho việc CSS split trong tương lai
   - 📁 [constants/](./src/constants/) - Chứa các hằng số hệ thống
-  - 📁 [data/](./src/data/) - Chứa dữ liệu static mẫu
   - 📁 [utils/](./src/utils/) - Các helper functions khác

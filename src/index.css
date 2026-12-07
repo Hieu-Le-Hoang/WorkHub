@@ -6149,4 +6149,143 @@ textarea:focus {
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* ============================================================
+   TITANIUM THEME — xám kim loại + kính mờ, ánh bạc
+   Bật bằng <html data-theme="titanium"> (index.html).
+   Bỏ attribute -> quay về theme teal-tím ở trên (backup: tag theme/teal-violet-backup).
+   ============================================================ */
+
+:root[data-theme="titanium"] {
+  --bg-primary: #1f2124;
+  --bg-input: rgba(16, 17, 19, 0.45);
+
+  --text-secondary: #d4d8dd;
+  --text-muted: #a9b0b8;
+
+  --accent-primary: #d1d5db;
+  --accent-secondary: #f3f4f6;
+  --accent-glow: rgba(209, 213, 219, 0.3);
+  --accent-glow-soft: rgba(209, 213, 219, 0.1);
+  --shadow-glow: 0 0 24px rgba(255, 255, 255, 0.08);
+
+  --glass-blur: 12px;
+  --border-card: rgba(255, 255, 255, 0.16);
+}
+
+/* Nền titanium: gradient kim loại + vân chải mờ + ánh bạc góc trên trái */
+[data-theme="titanium"] .app {
+  background-image:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.012) 0 1px, transparent 1px 3px),
+    radial-gradient(ellipse 70% 50% at 20% 0%, rgba(255, 255, 255, 0.09), transparent 70%),
+    linear-gradient(145deg, #3a3d42 0%, #2a2c30 50%, #1f2124 100%);
+}
+
+/* Vệt sáng bạc trôi chậm phía sau -> cho blur của kính có cái để làm mờ */
+[data-theme="titanium"] .app::after {
+  background:
+    radial-gradient(circle 420px at 18% 8%, rgba(255, 255, 255, 0.2) 0%, transparent 70%),
+    radial-gradient(circle 480px at 88% 55%, rgba(196, 206, 220, 0.16) 0%, transparent 70%),
+    radial-gradient(circle 360px at 48% 100%, rgba(235, 238, 242, 0.13) 0%, transparent 70%),
+    radial-gradient(circle 240px at 0% 80%, rgba(180, 190, 205, 0.12) 0%, transparent 70%);
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="titanium"] .app::after {
+    animation: none;
+  }
+}
+
+/* Panel kính: nền sáng -> trong, mép trên bắt sáng, mép dưới đổ tối */
+[data-theme="titanium"] .sidebar,
+[data-theme="titanium"] .main-layout {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.03));
+  border-color: rgba(255, 255, 255, 0.16) !important;
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2) !important;
+}
+[data-theme="titanium"] .header {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent);
+}
+
+/* Logo chữ bạc */
+[data-theme="titanium"] .sidebar-logo {
+  background: linear-gradient(180deg, #ffffff 0%, #c9ced5 55%, #8e959e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Nav active: pill bạc + vạch bạc, không glow */
+[data-theme="titanium"] .nav-item.active {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07)) !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+}
+[data-theme="titanium"] .nav-item.active::before {
+  background: linear-gradient(180deg, #ffffff, #8e959e);
+  box-shadow: none;
+}
+
+/* Thanh nhấn trước tiêu đề section */
+[data-theme="titanium"] [class*="section-title"]::before,
+[data-theme="titanium"] [class*="panel-title"]::before {
+  background: linear-gradient(180deg, #f3f4f6, #8e959e);
+}
+
+/* Card dashboard: hover viền bạc thay viền cyan */
+[data-theme="titanium"] .stat-strip,
+[data-theme="titanium"] .qa-card {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.025));
+  -webkit-backdrop-filter: blur(5px) saturate(130%);
+  backdrop-filter: blur(5px) saturate(130%);
+}
+[data-theme="titanium"] .qa-card:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Nav item dạng <button> (svg + span) bị rule CTA global bắt nhầm -> trả về kiểu menu thường */
+[data-theme="titanium"] .nav-item:has(> svg + span):not(.active) {
+  background: transparent !important;
+  border-color: transparent !important;
+  color: var(--text-secondary) !important;
+  font-weight: 500 !important;
+  box-shadow: none !important;
+}
+[data-theme="titanium"] .nav-item:has(> svg + span):not(.active):hover {
+  background: rgba(255, 255, 255, 0.07) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Nút icon + chữ: kính bạc mờ, chữ sáng.
+   Rule global button:has(> svg + span) bắt cả nút thường (nhóm report, tab…) nên KHÔNG dùng nền bạc đặc. */
+[data-theme="titanium"] [class*="bg-cyan"][role="button"],
+[data-theme="titanium"] button:not(.nav-item):has(> svg + span) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05)) !important;
+  border: 1px solid rgba(255, 255, 255, 0.16) !important;
+  color: var(--text-primary) !important;
+  font-weight: 600 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18) !important;
+}
+[data-theme="titanium"] [class*="bg-cyan"][role="button"]:hover,
+[data-theme="titanium"] button:not(.nav-item):has(> svg + span):hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.09)) !important;
+  border-color: rgba(255, 255, 255, 0.26) !important;
+  filter: none;
+}
+
+/* Lịch: ngày nghỉ / lễ giữ xanh cho khớp legend & badge (#38bdf8), không theo accent bạc */
+[data-theme="titanium"] .calendar-day.leave,
+[data-theme="titanium"] .calendar-day.holiday {
+  border-left-color: #38bdf8;
+}
+
+/* Input focus: viền bạc */
+[data-theme="titanium"] input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):focus,
+[data-theme="titanium"] select:focus,
+[data-theme="titanium"] textarea:focus {
+  border-color: rgba(229, 231, 235, 0.55) !important;
+  box-shadow: 0 0 0 3px rgba(229, 231, 235, 0.14) !important;
+}
 

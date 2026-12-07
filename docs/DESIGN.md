@@ -10,11 +10,37 @@ status: active
 # WorkHub Admin Page — Design Pattern
 
 > Template chuẩn cho tất cả admin/management pages trong WorkHub.
-> **Last Updated**: 2026-12-02
+> **Last Updated**: 2026-12-07
 
 ---
 
-## Surface Style — Dark Glassmorphism ✅ (2026-12-02)
+## Theme đang bật — Titanium ✅ (2026-12-07)
+
+> Xám kim loại + kính mờ, ánh bạc. Là **lớp override** nằm trên theme Dark Glassmorphism bên dưới, không sửa token gốc.
+
+- **Bật/tắt**: attribute `data-theme="titanium"` trên `<html>` (`index.html`). Bỏ attribute → app quay về theme teal-tím (Dark Glassmorphism).
+- **Code**: block **TITANIUM THEME** cuối `src/index.css`, mọi selector bắt đầu bằng `[data-theme="titanium"]`.
+- **Backup**: git tag `theme/teal-violet-backup` = commit cuối cùng trước khi thêm Titanium.
+
+| Thành phần | Style |
+|---|---|
+| Nền `.app` | `linear-gradient(145deg, #3a3d42, #2a2c30, #1f2124)` + vân kim loại chải mờ + ánh bạc góc trên trái |
+| Orb `.app::after` | 4 vệt sáng bạc/trắng α `.12–.2`, trôi 30s, tắt khi `prefers-reduced-motion` |
+| Sidebar / main-layout | Kính gradient `rgba(255,255,255,.10 → .03)`, viền `.16`, mép trên sáng `.28`, mép dưới tối |
+| Blur | `--glass-blur: 12px` cho panel lớn, `5px` cho `.stat-strip` / `.qa-card` |
+| Accent | `--accent-primary: #d1d5db` (bạc), `--accent-secondary: #f3f4f6` |
+| Logo `.sidebar-logo` | Chữ gradient bạc `#fff → #c9ced5 → #8e959e` |
+| Nav active | Pill bạc `rgba(255,255,255,.16 → .07)`, vạch trái gradient bạc, không glow |
+| Nút icon + chữ (`button:has(> svg + span)`) | Kính bạc mờ `rgba(255,255,255,.13 → .05)`, viền `.16`, chữ sáng. Không dùng nền bạc đặc vì rule global này bắt cả nút thường (nhóm report, tab…). `.nav-item` được loại ra, giữ kiểu menu |
+| Input focus | Viền + ring bạc `rgba(229,231,235,…)` |
+| Icon tile / stat | Giữ màu riêng (purple, blue, red…), nổi trên nền xám |
+| Lịch nghỉ / lễ | Viền trái giữ xanh `#38bdf8` (khớp legend + badge), không theo accent bạc |
+
+Còn khoảng 50 chỗ hardcode cyan `rgba(34,211,238,…)` rải rác trong `index.css` chưa override → có thể lộ màu xanh ở vài trang phụ.
+
+---
+
+## Surface Style — Dark Glassmorphism (theme gốc, tắt khi bật Titanium) (2026-12-02)
 
 > Kính mờ (frosted glass) trên nền **aurora gradient** navy → teal. Thay Gunmetal `#2c3036`/`#3a3f47` (2026-10-28) vì bề mặt xám đặc nhìn phẳng, đơn điệu.
 > Mọi màu nền/chữ lấy từ token trong `:root` (`src/index.css`) — **không hardcode** hex/rgba cho bề mặt. Bề mặt = trắng trong suốt (`rgba(255,255,255,α)`), KHÔNG dùng màu đặc — kính cần nhìn xuyên được xuống nền gradient.

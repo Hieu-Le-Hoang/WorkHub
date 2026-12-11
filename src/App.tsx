@@ -38,7 +38,7 @@ const TimesheetApprovalPage = lazy(() => import('@/components/TimesheetApprovalP
 
 import { DayRecord, MonthSummary } from '@/types/types';
 import { calculateMonthSummary } from '@/utils/workUtils';
-import { fetchChamCongData, getAccessToken, fetchEmployeeIdFromSystemUser, fetchEmployeeName } from '@/services/dataverse';
+import { fetchChamCongData, getAccessToken, fetchEmployeeIdFromSystemUser, fetchEmployeeName, REAUTH_REQUIRED_EVENT } from '@/services/dataverse';
 import { dataverseConfig } from '@/config/authConfig';
 import { ErrorBoundary } from '@/components/ErrorBoundary';
 import '@/index.css';
@@ -107,6 +107,29 @@ function App() {
             });
         } catch (e) {
             console.error('Login error:', e);
+            setError('Đăng nhập thất bại. Vui lòng thử lại.');
+        }
+    }, [instance]);
+
+    const [reauthRequired, setReauthRequired] = useState(false);
+
+    useEffect(() => {
+        const onReauthRequired = () => setReauthRequired(true);
+        window.addEventListener(REAUTH_REQUIRED_EVENT, onReauthRequired);
+        return () => window.removeEventListener(REAUTH_REQUIRED_EVENT, onReauthRequired);
+    }, []);
+
+    // Xóa cache MSAL trước khi login lại — account cũ (vd đổi mail) còn nằm đó
+    // thì accounts[0] vẫn trỏ vào nó.
+    const handleReauth = useCallback(async () => {
+        try {
+            await instance.clearCache();
+            await instance.loginRedirect({
+                scopes: dataverseConfig.scopes,
+                prompt: 'select_account',
+            });
+        } catch (e) {
+            console.error('Re-login error:', e);
             setError('Đăng nhập thất bại. Vui lòng thử lại.');
         }
     }, [instance]);
@@ -331,6 +354,12 @@ function App() {
                     />
 
                     <main className="main-content">
+                        {reauthRequired && (
+                            <div className="error-banner">
+                                ⚠️ Phiên đăng nhập đã lỗi.{' '}
+                                <button className="btn-primary" onClick={handleReauth}>Đăng nhập lại</button>
+                            </div>
+                        )}
                         <Routes>
                             <Route path={ROUTES.DASHBOARD} element={<Dashboard userName={userName} />} />
 

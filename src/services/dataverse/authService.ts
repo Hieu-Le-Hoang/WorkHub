@@ -6,6 +6,13 @@ import { AccountInfo, IPublicClientApplication } from "@azure/msal-browser";
 import { dataverseConfig } from "../../config/authConfig";
 import { createFetchHeaders } from "./common";
 
+/** App nghe event này để hiện nút đăng nhập lại. */
+export const REAUTH_REQUIRED_EVENT = "workhub:reauth-required";
+// Cầu chì: đã redirect xin token mà quay về vẫn lỗi thì không redirect nữa.
+const TOKEN_REDIRECT_FLAG = "workhub_token_redirect_tried";
+// Nhiều request lỗi cùng lúc trong 1 lần load chỉ tính là 1 lần redirect.
+let redirecting = false;
+
 /**
  * Get access token for Dataverse
  */
@@ -18,14 +25,29 @@ export async function getAccessToken(
             scopes: dataverseConfig.scopes,
             account: account,
         });
+        sessionStorage.removeItem(TOKEN_REDIRECT_FLAG);
         return response.accessToken;
     } catch (e) {
-        console.warn("acquireTokenSilent failed, falling back to redirect:", e);
-        // Fallback: redirect to acquire token interactively
-        await instance.acquireTokenRedirect({
-            scopes: dataverseConfig.scopes,
-            account: account,
-        });
+        console.warn("acquireTokenSilent failed:", e);
+        if (!redirecting) {
+            if (sessionStorage.getItem(TOKEN_REDIRECT_FLAG)) {
+                window.dispatchEvent(new Event(REAUTH_REQUIRED_EVENT));
+                throw e;
+            }
+            sessionStorage.setItem(TOKEN_REDIRECT_FLAG, "1");
+            redirecting = true;
+            // Fallback: redirect to acquire token interactively
+            try {
+                await instance.acquireTokenRedirect({
+                    scopes: dataverseConfig.scopes,
+                    account: account,
+                });
+            } catch (redirectError) {
+                redirecting = false;
+                window.dispatchEvent(new Event(REAUTH_REQUIRED_EVENT));
+                throw redirectError;
+            }
+        }
         // After redirect, the page will reload and acquireTokenSilent should work
         throw new Error("Redirecting for token acquisition...");
     }

@@ -102,7 +102,7 @@ Card/panel luôn dùng token, không hardcode.
 
 ### ⚠️ Lưu ý khi dùng kính
 
-- **Modal / dropdown**: nền `--bg-card` trong suốt → luôn cần overlay tối phía sau hoặc tự thêm `backdrop-filter`, nếu không chữ bị lẫn với nội dung bên dưới.
+- **Popup / modal / dropdown**: dùng nền đặc `--bg-primary`, không dùng kính (`--glass`, `--bg-card`, `backdrop-filter`) — nền trong suốt làm chữ bị lẫn với nội dung bên dưới.
 - **Hiệu năng**: `backdrop-filter` tốn GPU — không lồng quá nhiều lớp blur trong danh sách dài (bảng ảo, list hàng trăm item).
 
 ### Panel phụ bên trong page (vd tree bên trái Reports)

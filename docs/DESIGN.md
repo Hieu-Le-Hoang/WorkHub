@@ -24,9 +24,10 @@ status: active
 
 | Thành phần | Style |
 |---|---|
-| Nền `.app` | `linear-gradient(145deg, #3a3d42, #2a2c30, #1f2124)` + vân kim loại chải mờ + ánh bạc góc trên trái |
-| Orb `.app::after` | 4 vệt sáng bạc/trắng α `.12–.2`, trôi 30s, tắt khi `prefers-reduced-motion` |
-| Sidebar / main-layout | Kính gradient `rgba(255,255,255,.10 → .03)`, viền `.16`, mép trên sáng `.28`, mép dưới tối |
+| Bề mặt card / lịch / ô ngày | `--bg-card` `.045`, `--component-bg` `.035`, `--item-bg` `.03` (trắng α) — giữ thấp vì các lớp chồng nhau cộng dồn độ sáng |
+| Nền `.app` | `linear-gradient(145deg, #2f3236, #26282b, #1f2124)` + vân kim loại chải mờ + ánh bạc góc trên trái |
+| Orb `.app::after` | 4 vệt sáng bạc/trắng α `.06–.09`, trôi 30s, tắt khi `prefers-reduced-motion` |
+| Sidebar / main-layout | Kính gradient `rgba(255,255,255,.05 → .02)`, viền `.1`, mép trên sáng `.14`, mép dưới tối |
 | Blur | `--glass-blur: 12px` cho panel lớn, `5px` cho `.stat-strip` / `.qa-card` |
 | Accent | `--accent-primary: #d1d5db` (bạc), `--accent-secondary: #f3f4f6` |
 | Logo `.sidebar-logo` | Chữ gradient bạc `#fff → #c9ced5 → #8e959e` |

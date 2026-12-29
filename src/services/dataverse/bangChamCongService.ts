@@ -59,12 +59,19 @@ async function queryBangChamCong(accessToken: string, condition: string, year: n
     })) as BangChamCong[];
 }
 
+/** OptionSet crdfd_trangthai (crdfd_employee): Đã nghỉ */
+const TRANG_THAI_DA_NGHI = 191920004;
+
 /**
  * Bảng công tháng của team (nhân viên có Direct Management = managerId).
+ * Nhân viên đã nghỉ bị ẩn từ tháng nghỉ trở đi, các tháng trước đó vẫn xem được.
  * @param month0 tháng 0-indexed (giống state year/month trong App)
  */
 export function fetchTeamBangChamCong(accessToken: string, managerId: string, year: number, month0: number): Promise<BangChamCong[]> {
-    return queryBangChamCong(accessToken, `crdfd_Tennhanvien/_crdfd_quanlytructiep_value eq ${managerId}`, year, month0);
+    // cr1bb_ngaynghi lưu 0h giờ VN (UTC+7)
+    const nextMonthStart = new Date(Date.UTC(year, month0 + 1, 1, -7)).toISOString();
+    const notResigned = `(crdfd_Tennhanvien/crdfd_trangthai ne ${TRANG_THAI_DA_NGHI} or crdfd_Tennhanvien/cr1bb_ngaynghi ge ${nextMonthStart})`;
+    return queryBangChamCong(accessToken, `crdfd_Tennhanvien/_crdfd_quanlytructiep_value eq ${managerId} and ${notResigned}`, year, month0);
 }
 
 /** Bảng công tháng của chính mình (chỉ xem, QLTT của mình duyệt) */

@@ -16,11 +16,9 @@ export default defineConfig({
             output: {
                 manualChunks: {
                     // React core
-                    'vendor-react': ['react', 'react-dom', 'react-router-dom', 'react-is'],
+                    'vendor-react': ['react', 'react-dom', 'react-router-dom'],
                     // Azure MSAL auth
                     'vendor-msal': ['@azure/msal-browser', '@azure/msal-react'],
-                    // Charts
-                    'vendor-charts': ['recharts'],
                     // Excel export
                     'vendor-xlsx': ['xlsx-js-style'],
                     // Icons

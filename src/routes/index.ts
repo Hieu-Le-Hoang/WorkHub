@@ -27,7 +27,6 @@ export const ROUTES = {
     OPS_BACKUPS: '/settings/backups',
 
     // ── Finance ──
-    MGMT_BILLING: '/finance/billing',
     MGMT_LICENSE: '/finance/license',
 
     // ── Security & Compliance ──
@@ -69,7 +68,6 @@ export const ROUTE_META: Record<string, { title: string; showDateNav: boolean }>
     [ROUTES.OPS_BACKUPS]: { title: 'Backups', showDateNav: false },
 
     // Finance
-    [ROUTES.MGMT_BILLING]: { title: 'Billing', showDateNav: false },
     [ROUTES.MGMT_LICENSE]: { title: 'License', showDateNav: false },
 
     // Security & Compliance
@@ -88,12 +86,11 @@ export const ROUTE_META: Record<string, { title: string; showDateNav: boolean }>
 };
 
 /** Management sub-view type (used by ManagementView) */
-export type ManagementSubView = 'admin' | 'billing' | 'log' | 'data' | 'reports' | 'domains' | 'license' | 'security' | 'compliance';
+export type ManagementSubView = 'admin' | 'log' | 'data' | 'reports' | 'domains' | 'license' | 'security' | 'compliance';
 
 /** Map route path → management sub-view */
 export const ROUTE_TO_MGMT_SUBVIEW: Partial<Record<string, ManagementSubView>> = {
     [ROUTES.MGMT_ADMIN]: 'admin',
-    [ROUTES.MGMT_BILLING]: 'billing',
     [ROUTES.MGMT_LOG]: 'log',
     [ROUTES.MGMT_DATA]: 'data',
     [ROUTES.MGMT_REPORTS]: 'reports',

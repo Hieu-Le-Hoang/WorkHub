@@ -60,7 +60,7 @@ flowchart TD
 
     subgraph Pages["Pages by Group"]
         Ops["Operations\nData · Reports · Fabric\nDataflow · Automate · Canvas\nConnections · AuditSettings"]
-        Finance["Finance\nBilling · License"]
+        Finance["Finance\nLicense"]
         Security["Security\nSecurityPage · AuditLog\nChangeLog · Compliance"]
         Settings["Settings\nHealth · Environment\nDomains · Backups"]
         Personal["Personal\nTimesheet · Calendar\nRegistration · Payment\nWorkSummary"]

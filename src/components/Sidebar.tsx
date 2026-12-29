@@ -96,7 +96,6 @@ const navGroups: NavGroup[] = [
         label: 'Finance',
         icon: <Receipt size={16} />,
         items: [
-            { path: ROUTES.MGMT_BILLING, label: 'Billing', icon: <Receipt size={16} /> },
             { path: ROUTES.MGMT_LICENSE, label: 'License', icon: <KeyRound size={16} /> },
         ],
     },

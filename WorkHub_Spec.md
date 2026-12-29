@@ -63,7 +63,6 @@ WorkHub
 │   │   ├── Domains
 │   │   └── Data
 │   ├── 💰 Finance
-│   │   ├── Billing
 │   │   └── License
 │   └── 🛡️ Security & Compliance
 │       ├── Security
@@ -158,22 +157,6 @@ Quản lý Dataverse và database.
 ---
 
 #### 💰 Finance
-
-##### 💰 Billing
-
-Theo dõi chi phí Azure / Google hàng tháng.
-
-| Nội dung | Loại | Chi tiết |
-|----------|------|----------|
-| Current month spend | 📡 API | Azure Cost Management → total by day (chart) |
-| Forecast end-of-month | 📡 API | Azure Cost Forecast API |
-| Top 5 expensive resources | 📡 API | Cost by resource |
-| Cost by service breakdown | 📡 API | Cost by service name (pie chart) |
-| Budget alerts status | 📡 API | Budget API → threshold % |
-| Azure Cost Analysis | 🔗 Link | `https://portal.azure.com/#view/Microsoft_Azure_CostManagement/Menu/~/costanalysis` |
-| Azure Invoices | 🔗 Link | `https://portal.azure.com/#view/Microsoft_Azure_CostManagement/Menu/~/invoices` |
-| Google Cloud Billing | 🔗 Link | `https://console.cloud.google.com/billing` |
-| M365 Billing | 🔗 Link | `https://admin.microsoft.com/Adminportal/Home#/BillingAccounts` |
 
 ##### 🔑 License
 
@@ -380,7 +363,7 @@ Power Automate (Flow Service)
 | Phase | Modules | Effort |
 |-------|---------|--------|
 | **Phase 1** | Auth (MSAL) + Sidebar + Dashboard + Portal Links | ⭐⭐ |
-| **Phase 2** | Billing + License (API) | ⭐⭐⭐ |
+| **Phase 2** | License (API) | ⭐⭐⭐ |
 | **Phase 3** | Personal (Embed Canvas + PBI) | ⭐ |
 | **Phase 4** | System Health + Scheduled Jobs (API) | ⭐⭐⭐ |
 | **Phase 5** | Security + Log + Compliance (API + Dataverse) | ⭐⭐⭐ |

@@ -12,7 +12,6 @@ import { DayDetail } from '@/components/DayDetail';
 import { WorkSummary } from '@/components/WorkSummary';
 import { ManagementView } from '@/components/ManagementView';
 import { PlaceholderPage } from '@/components/PlaceholderPage';
-import { BillingPage } from '@/components/BillingPage';
 import { LicensePage } from '@/components/LicensePage';
 import { ReportsPage } from '@/components/ReportsPage';
 import { SystemHealthPage } from '@/components/SystemHealthPage';
@@ -396,7 +395,6 @@ function App() {
                             <Route path={ROUTES.OPS_BACKUPS} element={<BackupsPage />} />
 
                             {/* Finance */}
-                            <Route path={ROUTES.MGMT_BILLING} element={<BillingPage />} />
                             <Route path={ROUTES.MGMT_LICENSE} element={<LicensePage />} />
 
                             {/* Security & Compliance */}

@@ -528,6 +528,35 @@ h1, h2, h3 {
   text-align: center;
 }
 
+/* Mobile: hàng 1 = tiêu đề + chuông + nút theme, hàng 2 = chọn tháng (nếu có) */
+@media (max-width: 600px) {
+  .header {
+    height: auto;
+    min-height: 60px;
+    flex-shrink: 0;
+    padding: 0.6rem 1rem;
+  }
+  .header-content {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .header-left {
+    flex: 1;
+    min-width: 0;
+  }
+  .header-right {
+    display: contents;
+  }
+  .app-title {
+    font-size: 1rem;
+  }
+  .month-selector {
+    order: 1;
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
 /* Header User Profile */
 
 /* ===== Main Content ===== */
@@ -4694,6 +4723,17 @@ h1, h2, h3 {
   flex-direction: column;
   overflow: hidden;
   animation: notif-panel-enter 0.2s ease-out;
+}
+
+/* Mobile: bám theo .main-layout (có transform) thay vì theo nút chuông, để không bị cắt mép trái */
+@media (max-width: 600px) {
+  .notif-panel {
+    position: fixed;
+    top: 60px;
+    left: 0.5rem;
+    right: 0.5rem;
+    width: auto;
+  }
 }
 
 @keyframes notif-panel-enter {

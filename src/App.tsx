@@ -370,7 +370,7 @@ function App() {
                                 path={ROUTES.PERSONAL_TIMESHEET_APPROVAL}
                                 element={
                                     <Suspense fallback={<LoadingSpinner />}>
-                                        <TimesheetApprovalPage employeeId={employeeId} year={year} month={month} onMonthChange={handleMonthChange} />
+                                        <TimesheetApprovalPage employeeId={employeeId} year={year} month={month} />
                                     </Suspense>
                                 }
                             />

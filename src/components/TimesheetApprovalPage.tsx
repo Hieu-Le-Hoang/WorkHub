@@ -17,7 +17,6 @@ interface TimesheetApprovalPageProps {
     /** Tháng chọn trên Header (month 0-indexed), dùng chung với các page Personal khác */
     year: number;
     month: number;
-    onMonthChange: (year: number, month: number) => void;
 }
 
 const APPROVE_BTN_STYLE: React.CSSProperties = {
@@ -51,7 +50,7 @@ const OWN_ROW_STYLE: React.CSSProperties = { borderTop: '2px solid var(--border-
 const fmt = (n?: number) => (n == null ? '-' : n.toFixed(2));
 const isApproved = (r: BangChamCong) => r.cr1bb_qlttduyetcong === QlttDuyetCong.DaDuyet;
 
-export const TimesheetApprovalPage: React.FC<TimesheetApprovalPageProps> = ({ employeeId, year, month, onMonthChange }) => {
+export const TimesheetApprovalPage: React.FC<TimesheetApprovalPageProps> = ({ employeeId, year, month }) => {
     const { instance, accounts } = useMsal();
     const isAuthenticated = useIsAuthenticated();
 
@@ -62,18 +61,8 @@ export const TimesheetApprovalPage: React.FC<TimesheetApprovalPageProps> = ({ em
     const [filter, setFilter] = useState<'pending' | 'all'>('pending');
     const [selected, setSelected] = useState<Set<string>>(new Set());
     const [saving, setSaving] = useState(false);
-    // Chỉ nhận response của request mới nhất (đổi tháng nhanh / tự lùi tháng khi mở trang -> response cũ về sau ghi đè)
+    // Chỉ nhận response của request mới nhất (đổi tháng nhanh -> response cũ về sau ghi đè)
     const requestIdRef = useRef(0);
-
-    // Rule HR: ngày 1 hằng tháng xác nhận công tháng trước -> vào trang khi Header đang ở tháng hiện tại thì lùi 1 tháng
-    useEffect(() => {
-        const now = new Date();
-        if (year === now.getFullYear() && month === now.getMonth()) {
-            const prev = new Date(year, month - 1, 1);
-            onMonthChange(prev.getFullYear(), prev.getMonth());
-        }
-        // eslint-disable-next-line react-hooks/exhaustive-deps -- chỉ chạy 1 lần khi mở trang
-    }, []);
 
     const loadData = useCallback(async () => {
         if (!isAuthenticated || !accounts[0] || !employeeId) return;

@@ -39,8 +39,8 @@ export const SecurityPage: React.FC = () => {
         initialData: null
     });
 
-    const highRiskCount = data?.riskyUsers.filter(u => u.riskLevel === 'high').length || 0;
-    const highAlerts = data?.alerts.filter(a => a.severity === 'high').length || 0;
+    const highRiskCount = data?.riskyUsers?.filter(u => u.riskLevel === 'high').length || 0;
+    const highAlerts = data?.alerts?.filter(a => a.severity === 'high').length || 0;
 
     return (
         <div className="health-page">
@@ -53,7 +53,7 @@ export const SecurityPage: React.FC = () => {
                             <Users size={20} />
                         </div>
                     </div>
-                    <span className="billing-stat-value">{loading ? '...' : data ? data.riskyUsers.length : '—'}</span>
+                    <span className="billing-stat-value">{loading ? '...' : data?.riskyUsers ? data.riskyUsers.length : '—'}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
@@ -62,7 +62,7 @@ export const SecurityPage: React.FC = () => {
                             <AlertTriangle size={20} />
                         </div>
                     </div>
-                    <span className="billing-stat-value">{loading ? '...' : data ? highRiskCount : '—'}</span>
+                    <span className="billing-stat-value">{loading ? '...' : data?.riskyUsers ? highRiskCount : '—'}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
@@ -71,7 +71,7 @@ export const SecurityPage: React.FC = () => {
                             <Shield size={20} />
                         </div>
                     </div>
-                    <span className="billing-stat-value">{loading ? '...' : data ? data.alerts.length : '—'}</span>
+                    <span className="billing-stat-value">{loading ? '...' : data?.alerts ? data.alerts.length : '—'}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
@@ -80,7 +80,7 @@ export const SecurityPage: React.FC = () => {
                             <XCircle size={20} />
                         </div>
                     </div>
-                    <span className="billing-stat-value">{loading ? '...' : data ? highAlerts : '—'}</span>
+                    <span className="billing-stat-value">{loading ? '...' : data?.alerts ? highAlerts : '—'}</span>
                 </div>
             </div>
 
@@ -98,8 +98,19 @@ export const SecurityPage: React.FC = () => {
                 <div className="billing-loading"><div className="spinner"></div><p>Đang tải security data...</p></div>
             )}
 
+            {data && !loading && (!data.riskyUsers || !data.alerts) && (
+                <div className="billing-error">
+                    <AlertTriangle size={20} />
+                    <div>
+                        <strong>Không tải được {[!data.riskyUsers && 'Risky Users', !data.alerts && 'Security Alerts'].filter(Boolean).join(' và ')}</strong>
+                        <p>Tài khoản có thể thiếu quyền đọc trên Microsoft Graph.</p>
+                    </div>
+                    <button onClick={() => loadData()} className="billing-retry-btn"><RefreshCw size={14} /> Thử lại</button>
+                </div>
+            )}
+
             {/* Risky Users */}
-            {data && data.riskyUsers.length > 0 && (
+            {data?.riskyUsers && data.riskyUsers.length > 0 && (
                 <div className="billing-section">
                     <div className="billing-section-header">
                         <h3>Risky Users ({data.riskyUsers.length})</h3>
@@ -143,7 +154,7 @@ export const SecurityPage: React.FC = () => {
                 </div>
             )}
 
-            {data && data.riskyUsers.length === 0 && !loading && (
+            {data?.riskyUsers?.length === 0 && !loading && (
                 <div className="billing-section">
                     <h3>Risky Users</h3>
                     <div className="billing-loading" style={{ padding: '2rem' }}>
@@ -154,7 +165,7 @@ export const SecurityPage: React.FC = () => {
             )}
 
             {/* Security Alerts */}
-            {data && data.alerts.length > 0 && (
+            {data?.alerts && data.alerts.length > 0 && (
                 <div className="billing-section">
                     <h3>Security Alerts ({data.alerts.length})</h3>
                     <div className="billing-table-wrapper">

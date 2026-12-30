@@ -18,6 +18,9 @@ export function useApiData<T>(options: UseApiDataOptions<T>) {
     const [error, setError] = useState<string | null>(null);
     const [isStale, setIsStale] = useState(!!cached);
     const m = useRef(true), f = useRef(!!cached);
+    // Fetcher được khai báo inline nên đổi mỗi lần render: giữ trong ref để effect không fetch lặp khi API lỗi
+    const fetcherRef = useRef(fetcher);
+    fetcherRef.current = fetcher;
 
     const doFetch = useCallback(async (force = false) => {
         if (!enabled) return;
@@ -34,8 +37,9 @@ export function useApiData<T>(options: UseApiDataOptions<T>) {
             setLoading(true);
         }
 
+        setError(null);
         try {
-            const res = await fetcher();
+            const res = await fetcherRef.current();
             if (!m.current) return;
             setData(res); 
             cacheSet(key, res); 
@@ -50,7 +54,7 @@ export function useApiData<T>(options: UseApiDataOptions<T>) {
                 setRefreshing(false); 
             }
         }
-    }, [key, fetcher, ttl, enabled]);
+    }, [key, ttl, enabled]);
 
     useEffect(() => { 
         m.current = true; 

@@ -130,6 +130,7 @@ function transformToRecords(dataverseData: DataverseChamCong[]): DayRecord[] {
             workValue: calculatedWorkValue,
             sogiolam: hoursWorked,
             recordId: item.crdfd_bangchamconghangngayid,
+            ghichu: item.crdfd_ghichu,
             note: finalNote,
             checkIn: item.crdfd_checkin,
             checkOut: item.crdfd_checkout,
@@ -152,6 +153,8 @@ function mergeTimekeepingAndRegistration(
     timekeepingRecords.forEach(r => recordsMap.set(r.date, r));
 
     const processRegistration = (reg: PhieuDangKy) => {
+        // Phiếu bị từ chối coi như chưa có: vẫn cảnh báo thiếu công và cho tạo phiếu mới
+        if (reg.crdfd_captrenduyet === ApprovalStatus.TuChoi) return;
         const isApproved = reg.crdfd_captrenduyet === ApprovalStatus.DaDuyet;
 
         const start = new Date(reg.crdfd_tungay);
@@ -160,7 +163,8 @@ function mergeTimekeepingAndRegistration(
         for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
             if (d.getMonth() !== month || d.getFullYear() !== year) continue;
 
-            const dateStr = d.toISOString().split('T')[0];
+            // Không dùng toISOString(): đổi sang UTC làm lùi 1 ngày với giờ trước 07:00
+            const dateStr = formatDate(d.getFullYear(), d.getMonth(), d.getDate());
             const existing = recordsMap.get(dateStr);
 
             const registrationInfo = {
@@ -168,7 +172,8 @@ function mergeTimekeepingAndRegistration(
                 type: reg.crdfd_loaiangky,
                 typeName: getRegistrationTypeName(reg.crdfd_loaiangky),
                 hours: reg.crdfd_sogio2 || 0,
-                status: getApprovalStatusText(reg.crdfd_captrenduyet)
+                status: getApprovalStatusText(reg.crdfd_captrenduyet),
+                reason: reg.crdfd_diengiai
             };
 
             if (!existing || existing.hoursWorked === 0) {
@@ -176,6 +181,8 @@ function mergeTimekeepingAndRegistration(
                 if (isApproved) {
                     const { status, hours, workVal } = mapRegistrationToStatus(reg.crdfd_loaiangky, reg.crdfd_sogio2);
                     recordsMap.set(dateStr, {
+                        // Giữ recordId, check-in/out, ghi chú gốc của dòng chấm công 0 giờ
+                        ...existing,
                         date: dateStr,
                         hoursWorked: hours,
                         status: status,

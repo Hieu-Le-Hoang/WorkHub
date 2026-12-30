@@ -15,6 +15,7 @@ export interface DayRecord {
         typeName: string;
         hours: number;
         status: string;
+        reason?: string;
     };
 }
 

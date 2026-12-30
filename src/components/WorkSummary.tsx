@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { MonthSummary, DayRecord } from '@/types/types';
-import { getAttendanceAlerts, AttendanceAlert } from '@/utils/workUtils';
+import { getAttendanceAlerts, getStandardHours, AttendanceAlert } from '@/utils/workUtils';
 
 interface WorkSummaryProps {
     summary: MonthSummary;
@@ -77,6 +77,12 @@ export const WorkSummary: React.FC<WorkSummaryProps> = React.memo(({ summary, ye
         if (percentage >= 100) return 'var(--success)';
         if (percentage >= 80) return 'var(--warning)';
         return 'var(--danger)';
+    };
+
+    // T7 chuẩn 4h, T2-T6 chuẩn 8h
+    const missingHours = (day: DayRecord): string => {
+        const [y, m, d] = day.date.split('-').map(Number);
+        return String(Number((getStandardHours(new Date(y, m - 1, d).getDay()) - day.hoursWorked).toFixed(2)));
     };
 
     const formatDate = (dateStr: string): string => {
@@ -225,7 +231,7 @@ export const WorkSummary: React.FC<WorkSummaryProps> = React.memo(({ summary, ye
                 ) : (
                     <div className="alert-empty">
                         <span>✅</span>
-                        <span>30 ngày qua không có vấn đề chấm công</span>
+                        <span>Tháng {month + 1} không có vấn đề chấm công trong 30 ngày qua</span>
                     </div>
                 )}
             </div>
@@ -238,7 +244,7 @@ export const WorkSummary: React.FC<WorkSummaryProps> = React.memo(({ summary, ye
                             <div key={day.date} className="insufficient-item">
                                 <span className="insufficient-date">{formatDate(day.date)}</span>
                                 <span className="insufficient-hours">
-                                    {day.hoursWorked}h (thiếu {8 - day.hoursWorked}h)
+                                    {day.hoursWorked}h (thiếu {missingHours(day)}h)
                                 </span>
                                 {day.note && <span className="insufficient-note">{day.note}</span>}
                             </div>

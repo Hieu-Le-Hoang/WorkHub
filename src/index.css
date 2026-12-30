@@ -2544,7 +2544,7 @@ h1, h2, h3 {
 
 .management-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(380px, 100%), 1fr));
   gap: 1.25rem;
   width: 100%;
 }
@@ -3154,7 +3154,7 @@ h1, h2, h3 {
 
 .qa-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
   gap: 0.8rem;
 }
 
@@ -3590,7 +3590,7 @@ h1, h2, h3 {
   width: 100%;
   height: 100%;
   border: none;
-  background: var(--bg-content);
+  background: var(--bg-card);
 }
 
 .reports-iframe-loading {
@@ -3601,7 +3601,7 @@ h1, h2, h3 {
   align-items: center;
   justify-content: center;
   gap: 0.75rem;
-  background: var(--bg-content);
+  background: var(--bg-card);
   color: var(--text-muted);
   font-size: 0.82rem;
   z-index: 2;
@@ -3954,7 +3954,7 @@ h1, h2, h3 {
 
 .health-services-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -6100,6 +6100,126 @@ table thead th {
 .billing-table tbody tr:hover,
 .list-view-table tbody tr:hover {
   background: var(--fill-subtle) !important;
+}
+
+/* ── Responsive dùng chung ── */
+
+/* Thanh công cụ của các trang quản trị: hết chỗ thì xuống hàng */
+@media (max-width: 1024px) {
+  .reports-header,
+  .reports-header-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 768px) {
+  /* Reports: danh sách ở trên, nội dung report ở dưới */
+  .reports-page {
+    flex-direction: column;
+  }
+  .reports-sidebar {
+    width: 100%;
+    min-width: 0;
+    max-height: 45%;
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* Chi tiết ngày công: form đăng ký nằm dưới thay vì bên phải */
+  .day-detail-layout {
+    flex-direction: column;
+  }
+  .day-detail-left {
+    min-width: 0;
+  }
+  .day-detail-right {
+    border-left: none;
+    border-top: 1px solid var(--border);
+    padding-left: 0;
+    padding-top: 1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 0.5rem;
+    gap: 0.5rem;
+  }
+  .sidebar.collapsed {
+    width: 52px;
+  }
+  .sidebar.collapsed .sidebar-nav {
+    padding: 0.5rem 0.25rem;
+  }
+  .main-content {
+    padding-inline: 0.5rem;
+  }
+  .reports-header-actions {
+    width: 100%;
+  }
+  .reports-search {
+    flex-basis: 140px;
+    min-width: 0;
+  }
+  .filter-chips,
+  .logs-tabs {
+    flex-wrap: wrap;
+  }
+  .form-group-row,
+  .form-row,
+  .modal-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .form-group,
+  .modal-panel {
+    min-width: 0;
+  }
+  .modal-content-expanded {
+    width: 100% !important;
+  }
+  .leave-dashboard .modal-body {
+    padding: 1rem;
+    overflow-y: auto;
+  }
+  .day-detail,
+  .leave-dashboard .modal-overlay {
+    padding: 0.75rem;
+  }
+
+  /* Lịch: 7 cột vừa khung; giờ vào/ra xem khi bấm vào ngày */
+  .calendar {
+    padding: 0.4rem;
+  }
+  .calendar-header,
+  .calendar-grid {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 3px;
+  }
+  .calendar-header-cell {
+    font-size: 0.65rem;
+    letter-spacing: 0;
+  }
+  .calendar-day {
+    min-height: 56px;
+    padding: 0.2rem 0.1rem;
+    border-radius: 6px;
+  }
+  .calendar-day .day-number {
+    font-size: 0.85rem;
+  }
+  .calendar-day .time-display {
+    display: none;
+  }
+  .calendar-day .day-badges {
+    justify-content: center;
+    gap: 2px;
+  }
+  .calendar-day .hours-badge,
+  .calendar-day .status-badge {
+    padding: 1px 3px;
+    font-size: 0.65rem;
+    letter-spacing: 0;
+  }
 }
 
 /* Scrollbar mảnh */

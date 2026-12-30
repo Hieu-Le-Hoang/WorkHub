@@ -18,11 +18,10 @@ export async function fetchDNTTRecords(
     let filter = `statecode eq 0 and (_cr1bb_oituong_value eq ${subjectId} or cr1bb_phongban eq 'Phòng Công nghệ')`;
 
     if (year !== undefined && month !== undefined) {
-        const startDate = new Date(year, month, 1);
-        const endDate = new Date(year, month + 1, 0);
-        const startStr = startDate.toISOString().split('T')[0];
-        const endStr = endDate.toISOString().split('T')[0];
-        filter += ` and cr1bb_ngaydukienthanhtoan ge ${startStr} and cr1bb_ngaydukienthanhtoan le ${endStr}`;
+        // cr1bb_ngaydukienthanhtoan lưu 0h giờ VN (17:00Z hôm trước) -> so bằng mốc thời gian đầy đủ
+        const startStr = new Date(Date.UTC(year, month, 1, -7)).toISOString();
+        const endStr = new Date(Date.UTC(year, month + 1, 1, -7)).toISOString();
+        filter += ` and cr1bb_ngaydukienthanhtoan ge ${startStr} and cr1bb_ngaydukienthanhtoan lt ${endStr}`;
     }
 
     const select = "cr44a_enghithanhtoanid,_cr1bb_loaihosothanhtoan_value,cr44a_sotien_de_nghi,cr1bb_diengiai,cr1bb_ngaydukienthanhtoan,cr44a_trangthai_denghi_thanhtoan,cr44a_truongbophan,cr44a_ketoanthanhtoan,cr44a_ketoantonghop,_ownerid_value,createdon,statecode";
@@ -35,7 +34,7 @@ export async function fetchDNTTRecords(
 
         if (!response.ok) {
             console.error("Error fetching DNTT records:", await response.text());
-            return [];
+            throw new Error(`Dataverse Error (${response.status})`);
         }
 
         const data = await response.json();
@@ -66,7 +65,7 @@ export async function fetchDNTTRecords(
         }));
     } catch (e) {
         console.error("Error calling DNTT API:", e);
-        return [];
+        throw e;
     }
 }
 

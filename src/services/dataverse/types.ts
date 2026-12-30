@@ -54,6 +54,7 @@ export interface DataverseChamCong {
         typeName: string;
         hours: number;
         status: string;
+        reason?: string;
     };
     crdfd_sogiolam?: number;
     crdfd_trangthai?: string;

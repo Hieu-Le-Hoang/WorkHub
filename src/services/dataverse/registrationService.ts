@@ -21,23 +21,17 @@ export async function fetchPhieuDangKyForMonth(
 
     const url = `${dataverseConfig.baseUrl}/crdfd_phieuangkies?$filter=${encodeURIComponent(filter)}&$select=${select}`;
 
-    try {
-        const response = await fetch(url, {
-            headers: createFetchHeaders(accessToken),
-        });
+    const response = await fetch(url, {
+        headers: createFetchHeaders(accessToken),
+    });
 
-        if (!response.ok) {
-            const errorText = await response.text();
-            console.error("Error fetching registrations:", response.status, errorText);
-            return [];
-        }
-
-        const data = await response.json();
-        return data.value || [];
-    } catch (e) {
-        console.error("Error calling PhieuDangKy API:", e);
-        return [];
+    if (!response.ok) {
+        console.error("Error fetching registrations:", response.status, await response.text());
+        throw new Error(`Dataverse Error (${response.status})`);
     }
+
+    const data = await response.json();
+    return data.value || [];
 }
 
 /**
@@ -61,26 +55,21 @@ export async function fetchPersonalRegistrations(
     const select = "crdfd_phieuangkyid,_crdfd_nhanvien_value,crdfd_loaiangky,crdfd_tungay,crdfd_enngay,crdfd_sogio2,crdfd_diengiai,crdfd_captrenduyet";
     const url = `${dataverseConfig.baseUrl}/crdfd_phieuangkies?$filter=${encodeURIComponent(filter)}&$select=${select}&$orderby=crdfd_tungay desc`;
 
-    try {
-        const response = await fetch(url, {
-            headers: createFetchHeadersWithAnnotations(accessToken),
-        });
+    const response = await fetch(url, {
+        headers: createFetchHeadersWithAnnotations(accessToken),
+    });
 
-        if (!response.ok) {
-            console.error("Error fetching personal registrations:", await response.text());
-            return [];
-        }
-
-        const data = await response.json();
-        return (data.value || []).map((item: PhieuDangKy & { [key: string]: unknown }) => ({
-            ...item,
-            employeeName: (item['_crdfd_nhanvien_value@OData.Community.Display.V1.FormattedValue'] as string) || "Unknown",
-            employeeCode: undefined
-        }));
-    } catch (e) {
-        console.error("Error calling Personal Registration API:", e);
-        return [];
+    if (!response.ok) {
+        console.error("Error fetching personal registrations:", await response.text());
+        throw new Error(`Dataverse Error (${response.status})`);
     }
+
+    const data = await response.json();
+    return (data.value || []).map((item: PhieuDangKy & { [key: string]: unknown }) => ({
+        ...item,
+        employeeName: (item['_crdfd_nhanvien_value@OData.Community.Display.V1.FormattedValue'] as string) || "Unknown",
+        employeeCode: undefined
+    }));
 }
 
 /**
@@ -131,7 +120,7 @@ export async function createPhieuDangKy(
         }
     } catch (e) {
         console.error("Exception creating registration:", e);
-        return false;
+        throw e;
     }
 }
 
@@ -253,24 +242,19 @@ export async function fetchApproverRegistrations(
     const select = "crdfd_phieuangkyid,_crdfd_nhanvien_value,crdfd_loaiangky,crdfd_tungay,crdfd_enngay,crdfd_sogio2,crdfd_diengiai,crdfd_captrenduyet,crdfd_hinhthuc,crdfd_quanlytructiep,cr1bb_songay,cr1bb_sopheptonnamtruoc,new_sophepconlaitoithangthucte";
     const url = `${dataverseConfig.baseUrl}/crdfd_phieuangkies?$filter=${encodeURIComponent(filter)}&$select=${select}&$orderby=crdfd_tungay desc`;
 
-    try {
-        const response = await fetch(url, {
-            headers: createFetchHeadersWithAnnotations(accessToken),
-        });
+    const response = await fetch(url, {
+        headers: createFetchHeadersWithAnnotations(accessToken),
+    });
 
-        if (!response.ok) {
-            console.error("Error fetching approver registrations:", await response.text());
-            return [];
-        }
-
-        const data = await response.json();
-        return (data.value || []).map((item: PhieuDangKy & { [key: string]: unknown }) => ({
-            ...item,
-            employeeName: (item['_crdfd_nhanvien_value@OData.Community.Display.V1.FormattedValue'] as string) || "Unknown",
-            employeeCode: undefined
-        }));
-    } catch (e) {
-        console.error("Error calling Approver Registration API:", e);
-        return [];
+    if (!response.ok) {
+        console.error("Error fetching approver registrations:", await response.text());
+        throw new Error(`Dataverse Error (${response.status})`);
     }
+
+    const data = await response.json();
+    return (data.value || []).map((item: PhieuDangKy & { [key: string]: unknown }) => ({
+        ...item,
+        employeeName: (item['_crdfd_nhanvien_value@OData.Community.Display.V1.FormattedValue'] as string) || "Unknown",
+        employeeCode: undefined
+    }));
 }

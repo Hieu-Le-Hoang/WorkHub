@@ -79,7 +79,7 @@ export async function fetchNotifications(
         if (!response.ok) {
             const errorText = await response.text();
             console.error('[NotificationService] Error:', response.status, errorText);
-            return [];
+            throw new Error(`Dataverse Error (${response.status})`);
         }
 
         const result = await response.json();
@@ -111,8 +111,8 @@ export async function fetchNotifications(
             } as AppNotification;
         });
     } catch (e) {
-        console.error('[NotificationService] Exception:', e);
-        return [];
+        // Ném lỗi để NotificationPanel giữ danh sách cũ thay vì xoá trắng
+        throw e;
     }
 }
 

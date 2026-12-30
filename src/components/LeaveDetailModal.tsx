@@ -3,6 +3,7 @@ import { TeamRegistration, updatePhieuDangKy, RegistrationType, ApprovalStatus, 
 import { useMsal } from '@azure/msal-react';
 import { Save } from 'lucide-react';
 import { utcToVnInputValue } from '@/lib/dateUtils';
+import { HINH_THUC_MAP } from '@/constants/registrationConstants';
 import { LeaveBalanceBox } from '@/components/LeaveBalanceBox';
 
 interface LeaveDetailModalProps {
@@ -42,6 +43,10 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
             soNgay: registration.cr1bb_songay || 0
         });
     }, [registration]);
+
+    // Modal chỉ lưu trạng thái duyệt; các trường khác sửa trong Dynamics nên để chỉ đọc
+    const hinhThucLabel = (HINH_THUC_MAP[registration.crdfd_loaiangky] || [])
+        .find(h => h.value === registration.crdfd_hinhthuc)?.label || '-';
 
     const handleSave = async () => {
         if (!accounts[0]) return;
@@ -85,10 +90,10 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                             <div className="form-group">
                                 <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Loại đăng ký</label>
                                 <select
-                                    className="w-full bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all"
+                                    className="w-full bg-[var(--fill-subtle)] border border-[var(--border)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:outline-none cursor-not-allowed"
                                     value={editData.type}
                                     title="Loại đăng ký"
-                                    onChange={e => setEditData({ ...editData, type: Number(e.target.value) })}
+                                    disabled
                                 >
                                     <option value={RegistrationType.NghiPhep}>Nghỉ phép</option>
                                     <option value={RegistrationType.DiTreVeSom}>Đi trễ / Về sớm</option>
@@ -104,20 +109,20 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                                     <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Từ ngày</label>
                                     <input
                                         type="datetime-local"
-                                        className="w-full bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all"
+                                        className="w-full bg-[var(--fill-subtle)] border border-[var(--border)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:outline-none cursor-not-allowed"
                                         value={editData.startDate}
                                         title="Từ ngày"
-                                        onChange={e => setEditData({ ...editData, startDate: e.target.value })}
+                                        readOnly
                                     />
                                 </div>
                                 <div className="form-group">
                                     <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Đến ngày</label>
                                     <input
                                         type="datetime-local"
-                                        className="w-full bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all"
+                                        className="w-full bg-[var(--fill-subtle)] border border-[var(--border)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:outline-none cursor-not-allowed"
                                         value={editData.endDate}
                                         title="Đến ngày"
-                                        onChange={e => setEditData({ ...editData, endDate: e.target.value })}
+                                        readOnly
                                     />
                                 </div>
                             </div>
@@ -139,10 +144,10 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                                     <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Hình thức</label>
                                     <input
                                         type="text"
-                                        className="w-full bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all"
-                                        value={editData.hinhThuc}
-                                        placeholder="Nhập hình thức..."
-                                        onChange={e => setEditData({ ...editData, hinhThuc: e.target.value })}
+                                        className="w-full bg-[var(--fill-subtle)] border border-[var(--border)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:outline-none cursor-not-allowed"
+                                        value={hinhThucLabel}
+                                        title="Hình thức"
+                                        readOnly
                                     />
                                 </div>
                             )}
@@ -184,10 +189,10 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                             <div className="form-group flex-1 flex flex-col">
                                 <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Lý do / Diễn giải</label>
                                 <textarea
-                                    className="w-full flex-1 bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all resize-none"
+                                    className="w-full flex-1 bg-[var(--fill-subtle)] border border-[var(--border)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:outline-none cursor-not-allowed resize-none"
                                     value={editData.reason}
                                     title="Lý do"
-                                    onChange={e => setEditData({ ...editData, reason: e.target.value })}
+                                    readOnly
                                 />
                             </div>
                         </div>

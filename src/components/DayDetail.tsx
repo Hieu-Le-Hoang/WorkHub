@@ -1,5 +1,6 @@
 import { useState, useEffect, FC, Dispatch, SetStateAction } from 'react';
 import { useMsal } from '@azure/msal-react';
+import { toast } from 'sonner';
 import { DayRecord } from '@/types/types';
 import { getStandardHours, getTimeFromISO, calculateActualHours } from '@/utils/workUtils';
 import {
@@ -50,7 +51,8 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
             setCheckInTime(getTimeFromISO(record.checkIn));
             setCheckOutTime(getTimeFromISO(record.checkOut));
             setSoGioLam(record.sogiolam ?? record.hoursWorked ?? 0);
-            setGhiChu(record.note || '');
+            // Ghi chú gốc trong Dataverse, không phải record.note (đã ghép thêm lý do phiếu / tên lễ)
+            setGhiChu(record.ghichu || '');
             setIsTimeChanged(false);
         }
     }, [record]);
@@ -67,7 +69,10 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
 
     const isInsufficient = soGioLam < standardHours &&
         !['leave', 'off', 'holiday'].includes(record.status) &&
+        record.registration?.status !== 'Đã duyệt' &&
         standardHours > 0;
+
+    const isNoteChanged = (record.ghichu || '') !== ghiChu;
 
     const formatDisplayDate = (dateStr: string): string => {
         const parts = dateStr.split('-').map(Number);
@@ -91,6 +96,18 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
         }
     };
 
+    // Thiếu một đầu thì giữ nguyên số giờ, tránh ghi 0 giờ khi mới xoá ô để nhập lại.
+    // Cả hai đầu về như cũ thì trả lại số giờ gốc.
+    const applyTimes = (newIn: string, newOut: string) => {
+        if (!newIn || !newOut) return;
+        const unchanged = newIn === getTimeFromISO(record.checkIn) && newOut === getTimeFromISO(record.checkOut);
+        const newHours = unchanged
+            ? record.sogiolam ?? record.hoursWorked ?? 0
+            : calculateActualHours(newIn, newOut, standardHours);
+        setSoGioLam(newHours);
+        updateAutoNote(newHours);
+    };
+
     const handleTimeChange = (type: 'in' | 'out', value: string) => {
         const newIn = type === 'in' ? value : checkInTime;
         const newOut = type === 'out' ? value : checkOutTime;
@@ -98,15 +115,15 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
         if (type === 'in') setCheckInTime(value);
         else setCheckOutTime(value);
 
-        const newHours = calculateActualHours(newIn, newOut, standardHours);
-        setSoGioLam(newHours);
-        updateAutoNote(newHours);
+        applyTimes(newIn, newOut);
         setIsTimeChanged(true);
     };
 
     const resetTime = (type: 'in' | 'out') => {
-        if (type === 'in') setCheckInTime(getTimeFromISO(record.checkIn));
-        else setCheckOutTime(getTimeFromISO(record.checkOut));
+        const original = getTimeFromISO(type === 'in' ? record.checkIn : record.checkOut);
+        if (type === 'in') setCheckInTime(original);
+        else setCheckOutTime(original);
+        applyTimes(type === 'in' ? original : checkInTime, type === 'out' ? original : checkOutTime);
     };
 
     const handleSaveTime = async () => {
@@ -131,15 +148,18 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
                 toISO(checkInTime),
                 toISO(checkOutTime),
                 soGioLam,
-                ghiChu
+                isNoteChanged ? ghiChu : undefined
             );
 
             if (success) {
                 setIsTimeChanged(false);
                 onSaveSuccess();
+            } else {
+                toast.error('Lưu thất bại, dữ liệu chưa được cập nhật.');
             }
         } catch (e) {
             console.error("Save error:", e);
+            toast.error('Lưu thất bại, dữ liệu chưa được cập nhật.');
         } finally {
             setIsSubmitting(false);
         }
@@ -148,6 +168,10 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
     const handleCreateRegistration = async () => {
         if (!employeeId || !formData.startDate || !formData.endDate) {
             alert("Vui lòng nhập đầy đủ thông tin!");
+            return;
+        }
+        if (new Date(formData.endDate) <= new Date(formData.startDate)) {
+            alert("Thời gian kết thúc phải sau thời gian bắt đầu!");
             return;
         }
 
@@ -269,7 +293,7 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
                             {isInsufficient && (
                                 <div className="warning-box m-top-12">
                                     <div className="insufficient-header">
-                                        ⚠️ Thiếu {standardHours - record.hoursWorked} giờ công chuẩn
+                                        ⚠️ Thiếu {Number((standardHours - soGioLam).toFixed(2))} giờ công chuẩn
                                     </div>
                                     {!record.registration && !isCreating && (
                                         <div className="action-hint">👉 Click bên dưới để đăng ký bù.</div>
@@ -277,7 +301,7 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
                                 </div>
                             )}
 
-                            {(isTimeChanged || record.note !== ghiChu) && (
+                            {record.recordId && (isTimeChanged || isNoteChanged) && (
                                 <div className="detail-actions">
                                     <button
                                         className="save-time-btn"
@@ -298,10 +322,16 @@ export const DayDetail: FC<DayDetailProps> = ({ record, onClose, employeeId, onS
                                     </div>
                                     <div className="detail-row">
                                         <span className="detail-label">Trạng thái:</span>
-                                        <span className={`status-badge ${record.registration.status?.includes('Duyệt') ? 'status-approved' : 'status-pending'}`}>
+                                        <span className={`status-badge ${record.registration.status === 'Đã duyệt' ? 'status-approved' : 'status-pending'}`}>
                                             {record.registration.status}
                                         </span>
                                     </div>
+                                    {record.registration.reason && (
+                                        <div className="detail-row">
+                                            <span className="detail-label">Lý do:</span>
+                                            <span className="detail-value">{record.registration.reason}</span>
+                                        </div>
+                                    )}
                                 </div>
                             )}
 

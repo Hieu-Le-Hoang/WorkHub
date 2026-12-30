@@ -55,31 +55,30 @@ function parseUser(raw: unknown): CanvasAppUser {
 export async function fetchCanvasApps(accessToken: string): Promise<CanvasApp[]> {
     const url = `${powerAppsConfig.baseUrl}/providers/Microsoft.PowerApps/scopes/admin/environments/${PP_ENV_ID}/apps?api-version=2016-11-01`;
 
-    const response = await fetch(url, {
-        headers: {
-            "Authorization": `Bearer ${accessToken}`,
-            "Accept": "application/json",
-        },
-    });
+    const items: Record<string, unknown>[] = [];
+    let nextUrl: string | undefined = url;
 
-    if (!response.ok) {
-        const errorText = await response.text();
-        console.error('[CanvasAppService] Fetch failed:', response.status, errorText);
-        throw new Error(`Power Apps API error: ${response.status}`);
+    // API trả từng trang, phải đi theo nextLink mới đủ danh sách
+    while (nextUrl) {
+        const response: Response = await fetch(nextUrl, {
+            headers: {
+                "Authorization": `Bearer ${accessToken}`,
+                "Accept": "application/json",
+            },
+        });
+
+        if (!response.ok) {
+            const errorText = await response.text();
+            console.error('[CanvasAppService] Fetch failed:', response.status, errorText);
+            throw new Error(`Power Apps API error: ${response.status}`);
+        }
+
+        const data = await response.json();
+        items.push(...(data.value || []));
+        nextUrl = data.nextLink;
     }
 
-    const data = await response.json();
-    console.log('[CanvasAppService] Canvas apps:', data.value?.length || 0, 'items');
-
-    // Debug: log first app structure
-    if (data.value?.[0]) {
-        const sample = data.value[0].properties;
-        console.log('[CanvasAppService] Sample owner:', JSON.stringify(sample?.owner));
-        console.log('[CanvasAppService] Sample createdBy:', JSON.stringify(sample?.createdBy));
-        console.log('[CanvasAppService] Sample keys:', Object.keys(sample || {}));
-    }
-
-    return (data.value || []).map((app: Record<string, unknown>) => {
+    return items.map((app) => {
         const props = app.properties as Record<string, unknown> || {};
         const ownerRaw = props.owner as Record<string, unknown> || {};
 

@@ -3,6 +3,7 @@ import { DayRecord } from '@/types/types';
 import {
     getDaysInMonth,
     getDayOfWeek,
+    getStandardWorkValue,
     formatDate
 } from '@/utils/workUtils';
 import { isVietnamHoliday, getHolidayName } from '@/constants/vietnamHolidays';
@@ -170,7 +171,7 @@ export const Calendar: React.FC<CalendarProps> = React.memo(({
                                         )}
                                         {/* Badge thiếu công — chưa có phiếu đăng ký */}
                                         {record && record.status !== 'holiday' && record.status !== 'warning' && !isVietnamHoliday(dateStr) &&
-                                            record.workValue < (getDayOfWeek(year, month, day!) === 6 ? 0.5 : 1.0) &&
+                                            record.workValue < getStandardWorkValue(getDayOfWeek(year, month, day!)) &&
                                             !record.registration && (
                                                 <span
                                                     className="status-badge insufficient-warn"

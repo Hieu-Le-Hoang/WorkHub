@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useCallback } from 'react';
+import React, { useEffect, useState, useCallback, useRef } from 'react';
 import { useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { toast } from 'sonner';
 import { fetchPersonalRegistrations, fetchDNTTRecords, fetchEmployeeCode, fetchSubjectId, getAccessToken, TeamRegistration, DNTTRecord, getApprovalStatusText, updateDNTTStatus, fetchApproverRegistrations } from '@/services/dataverse';
@@ -18,6 +18,9 @@ export const LeaveDashboard: React.FC<LeaveDashboardProps> = ({ employeeId, empl
     const isAuthenticated = useIsAuthenticated();
 
     const [loading, setLoading] = useState(false);
+    const [loadError, setLoadError] = useState(false);
+    // Chỉ nhận response của request mới nhất (đổi tháng nhanh -> response cũ về sau ghi đè)
+    const requestIdRef = useRef(0);
     const [registrations, setRegistrations] = useState<TeamRegistration[]>([]);
     const [dnttRecords, setDnttRecords] = useState<DNTTRecord[]>([]);
     const [regFilter, setRegFilter] = useState<'pending' | 'all'>('pending');
@@ -28,8 +31,11 @@ export const LeaveDashboard: React.FC<LeaveDashboardProps> = ({ employeeId, empl
     // Load data with month/year filter
     const loadData = useCallback(async () => {
         if (!isAuthenticated || !accounts[0] || !employeeId) return;
+        const requestId = ++requestIdRef.current;
+        const isLatest = () => requestId === requestIdRef.current;
 
         setLoading(true);
+        setLoadError(false);
         try {
             const token = await getAccessToken(instance, accounts[0]);
 
@@ -46,6 +52,7 @@ export const LeaveDashboard: React.FC<LeaveDashboardProps> = ({ employeeId, empl
                 }
 
                 const results = await Promise.all(promises);
+                if (!isLatest()) return;
 
                 // Merge and deduplicate by registration ID
                 const allRegs = results.flat();
@@ -75,14 +82,19 @@ export const LeaveDashboard: React.FC<LeaveDashboardProps> = ({ employeeId, empl
 
                 if (currentSubjectId) {
                     const dnttData = await fetchDNTTRecords(token, currentSubjectId, year, month);
+                    if (!isLatest()) return;
                     setDnttRecords(dnttData);
                 }
                 setRegistrations([]);
             }
         } catch (e) {
+            if (!isLatest()) return;
             console.error(e);
+            setLoadError(true);
+            setRegistrations([]);
+            setDnttRecords([]);
         } finally {
-            setLoading(false);
+            if (isLatest()) setLoading(false);
         }
     }, [isAuthenticated, accounts, instance, employeeId, employeeName, year, month, subjectId, mode]);
 
@@ -199,6 +211,11 @@ export const LeaveDashboard: React.FC<LeaveDashboardProps> = ({ employeeId, empl
                 <div className="list-view-empty-state">
                     <div className="spinner"></div>
                     <p>Đang tải dữ liệu...</p>
+                </div>
+            ) : loadError ? (
+                <div className="list-view-empty-state">
+                    <p>⚠️ Không tải được dữ liệu từ Dataverse.</p>
+                    <button className="btn btn-primary" onClick={() => loadData()}>Thử lại</button>
                 </div>
             ) : (
                 <div className="list-view-table-wrapper">

@@ -26,14 +26,15 @@ export interface SecurityAlert {
 }
 
 export interface SecurityData {
-    riskyUsers: RiskyUser[];
-    alerts: SecurityAlert[];
+    /** null = không tải được (vd 403 thiếu quyền), khác với [] = không có */
+    riskyUsers: RiskyUser[] | null;
+    alerts: SecurityAlert[] | null;
 }
 
 /**
  * Fetch risky users from Identity Protection
  */
-export async function fetchRiskyUsers(accessToken: string): Promise<RiskyUser[]> {
+export async function fetchRiskyUsers(accessToken: string): Promise<RiskyUser[] | null> {
     const url = `${graphConfig.baseUrl}/identityProtection/riskyUsers?$top=20&$orderby=riskLastUpdatedDateTime desc`;
 
     const response = await fetch(url, {
@@ -42,7 +43,7 @@ export async function fetchRiskyUsers(accessToken: string): Promise<RiskyUser[]>
 
     if (!response.ok) {
         console.warn('Risky users fetch failed:', response.status);
-        return [];
+        return null;
     }
 
     const data = await response.json();
@@ -60,7 +61,7 @@ export async function fetchRiskyUsers(accessToken: string): Promise<RiskyUser[]>
 /**
  * Fetch security alerts
  */
-export async function fetchSecurityAlerts(accessToken: string): Promise<SecurityAlert[]> {
+export async function fetchSecurityAlerts(accessToken: string): Promise<SecurityAlert[] | null> {
     const url = `${graphConfig.baseUrl}/security/alerts_v2?$top=20&$orderby=createdDateTime desc`;
 
     const response = await fetch(url, {
@@ -69,7 +70,7 @@ export async function fetchSecurityAlerts(accessToken: string): Promise<Security
 
     if (!response.ok) {
         console.warn('Security alerts fetch failed:', response.status);
-        return [];
+        return null;
     }
 
     const data = await response.json();

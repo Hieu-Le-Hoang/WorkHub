@@ -2733,6 +2733,32 @@ h1, h2, h3 {
   font-weight: 600;
 }
 
+/* Mobile: tab / bộ lọc ở trên, nút thao tác xuống hàng dưới thay vì tràn ra ngoài */
+@media (max-width: 600px) {
+  .list-view-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .list-view-toolbar {
+    flex: 1 1 100%;
+    min-width: 0;
+    flex-wrap: wrap;
+  }
+  .sub-tabs {
+    flex-wrap: wrap;
+  }
+  .list-view-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .list-view-actions:empty {
+    display: none;
+  }
+  .list-view-actions .btn {
+    flex: 1;
+  }
+}
+
 .list-view-table-wrapper {
   flex: 1;
   overflow: auto;

@@ -344,6 +344,7 @@ export const LeaveDashboard: React.FC<LeaveDashboardProps> = ({ employeeId, empl
                 selectedType === 'registration' ? (
                     <LeaveDetailModal
                         registration={selectedItem as TeamRegistration}
+                        employeeId={employeeId}
                         onClose={closeModal}
                         onUpdateSuccess={(updatedItem) => {
                             setRegistrations(prev => prev.map(item =>

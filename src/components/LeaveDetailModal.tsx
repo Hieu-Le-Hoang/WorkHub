@@ -8,11 +8,13 @@ import { LeaveBalanceBox } from '@/components/LeaveBalanceBox';
 
 interface LeaveDetailModalProps {
     registration: TeamRegistration;
+    /** Nhân viên đang đăng nhập: không được tự duyệt phiếu của chính mình */
+    employeeId: string | null;
     onClose: () => void;
     onUpdateSuccess: (updatedRegistration: TeamRegistration) => void;
 }
 
-export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration, onClose, onUpdateSuccess }) => {
+export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration, employeeId, onClose, onUpdateSuccess }) => {
     const { instance, accounts } = useMsal();
     const [processing, setProcessing] = useState(false);
 
@@ -48,8 +50,10 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
     const hinhThucLabel = (HINH_THUC_MAP[registration.crdfd_loaiangky] || [])
         .find(h => h.value === registration.crdfd_hinhthuc)?.label || '-';
 
+    const isOwn = registration._crdfd_nhanvien_value === employeeId;
+
     const handleSave = async () => {
-        if (!accounts[0]) return;
+        if (!accounts[0] || isOwn) return;
         setProcessing(true);
         try {
             const token = await getAccessToken(instance, accounts[0]);
@@ -177,7 +181,8 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                                 <select
                                     className="w-full bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all"
                                     value={editData.capTrenDuyet}
-                                    title="Cấp trên duyệt"
+                                    title={isOwn ? 'Phiếu của bạn do quản lý trực tiếp duyệt' : 'Cấp trên duyệt'}
+                                    disabled={isOwn}
                                     onChange={e => setEditData({ ...editData, capTrenDuyet: Number(e.target.value) })}
                                 >
                                     <option value={ApprovalStatus.ChuaDuyet}>Chưa duyệt</option>
@@ -199,6 +204,7 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                     </div>
                 </div>
 
+                {!isOwn && (
                 <div className="modal-footer flex justify-center items-center bg-[var(--fill-subtle)] p-6 rounded-b-2xl border-t border-[var(--border)]">
                     <button
                         className="btn btn-primary w-full sm:w-64 flex items-center justify-center gap-3 bg-[var(--accent-primary)] hover:bg-[var(--accent-secondary)] text-[var(--on-accent)] px-8 py-3 rounded-xl transition-all font-bold"
@@ -217,6 +223,7 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                         )}
                     </button>
                 </div>
+                )}
             </div>
         </div>
     );

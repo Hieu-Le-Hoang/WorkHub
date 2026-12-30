@@ -4,7 +4,7 @@
 
 import { dataverseConfig } from '@/config/authConfig';
 import { DayRecord } from '@/types/types';
-import { getStandardHours, formatDate } from '@/utils/workUtils';
+import { getStandardHours, getStandardWorkValue, formatDate } from '@/utils/workUtils';
 import { createFetchHeaders } from './common';
 import { DataverseChamCong, PhieuDangKy, ApprovalStatus, RegistrationType } from './types';
 import { fetchPhieuDangKyForMonth } from './registrationService';
@@ -142,7 +142,7 @@ function transformToRecords(dataverseData: DataverseChamCong[]): DayRecord[] {
 /**
  * Merge timekeeping and registration data
  */
-function mergeTimekeepingAndRegistration(
+export function mergeTimekeepingAndRegistration(
     timekeeping: DataverseChamCong[],
     registrations: PhieuDangKy[],
     year: number,
@@ -152,6 +152,9 @@ function mergeTimekeepingAndRegistration(
     const timekeepingRecords = transformToRecords(timekeeping);
     timekeepingRecords.forEach(r => recordsMap.set(r.date, r));
 
+    // Ngày có giờ chấm công thật: phiếu chỉ cộng thêm công, không đổi giờ và trạng thái của ngày
+    const clockedDates = new Set(timekeepingRecords.filter(r => r.hoursWorked > 0).map(r => r.date));
+
     const processRegistration = (reg: PhieuDangKy) => {
         // Phiếu bị từ chối coi như chưa có: vẫn cảnh báo thiếu công và cho tạo phiếu mới
         if (reg.crdfd_captrenduyet === ApprovalStatus.TuChoi) return;
@@ -159,13 +162,17 @@ function mergeTimekeepingAndRegistration(
 
         const start = new Date(reg.crdfd_tungay);
         const end = new Date(reg.crdfd_enngay);
+        const lastDay = new Date(end.getFullYear(), end.getMonth(), end.getDate());
 
-        for (let d = new Date(start); d <= end; d.setDate(d.getDate() + 1)) {
+        for (let d = new Date(start.getFullYear(), start.getMonth(), start.getDate()); d <= lastDay; d.setDate(d.getDate() + 1)) {
             if (d.getMonth() !== month || d.getFullYear() !== year) continue;
 
-            // Không dùng toISOString(): đổi sang UTC làm lùi 1 ngày với giờ trước 07:00
             const dateStr = formatDate(d.getFullYear(), d.getMonth(), d.getDate());
             const existing = recordsMap.get(dateStr);
+            const maxWorkVal = getStandardWorkValue(d.getDay());
+
+            // CN không có công chuẩn: chỉ ghi nhận phiếu tăng ca hoặc ngày đã có chấm công
+            if (maxWorkVal === 0 && !existing && reg.crdfd_loaiangky !== RegistrationType.TangCa) continue;
 
             const registrationInfo = {
                 id: reg.crdfd_phieuangkyid,
@@ -176,51 +183,35 @@ function mergeTimekeepingAndRegistration(
                 reason: reg.crdfd_diengiai
             };
 
-            if (!existing || existing.hoursWorked === 0) {
-                // Chỉ tạo record placeholder nếu phiếu đã duyệt
-                if (isApproved) {
-                    const { status, hours, workVal } = mapRegistrationToStatus(reg.crdfd_loaiangky, reg.crdfd_sogio2);
-                    recordsMap.set(dateStr, {
-                        // Giữ recordId, check-in/out, ghi chú gốc của dòng chấm công 0 giờ
-                        ...existing,
-                        date: dateStr,
-                        hoursWorked: hours,
-                        status: status,
-                        workValue: workVal,
-                        note: `DK: ${reg.crdfd_diengiai || ''}`,
-                        registration: registrationInfo
-                    });
-                } else {
-                    // Phiếu chưa duyệt nhưng không có chấm công → vẫn mark registration để tắt cảnh báo
-                    if (existing) {
-                        existing.registration = registrationInfo;
-                    }
-                }
-            } else {
-                // Luôn gán registration (kể cả chưa duyệt) để tắt cảnh báo "thiếu công"
-                existing.registration = registrationInfo;
+            if (!isApproved) {
+                // Phiếu chưa duyệt: không cộng công, chỉ gắn vào ngày đã có dữ liệu để tắt cảnh báo
+                if (existing && !existing.registration) existing.registration = registrationInfo;
+                continue;
+            }
 
-                if (isApproved) {
-                    // Cộng thêm workValue từ phiếu đăng ký đã duyệt
-                    // VD: Chấm công 4h + WFH 4h phiếu duyệt = đủ công
-                    const dayOfWeek = d.getDay();
-                    const regWorkVal = calculateRegistrationWorkValue(
-                        reg.crdfd_loaiangky,
-                        reg.crdfd_sogio2,
-                        dayOfWeek
-                    );
+            const hours = getRegistrationHoursOnDay(reg, start, end, d);
+            const credit = isPaidRegistration(reg.crdfd_loaiangky) && maxWorkVal > 0
+                ? (hours / getStandardHours(d.getDay())) * maxWorkVal
+                : 0;
 
-                    // Cộng dồn nhưng không vượt quá công chuẩn
-                    const maxWorkVal = (dayOfWeek === 6) ? 0.5 : 1.0;
-                    existing.workValue = Math.min(existing.workValue + regWorkVal, maxWorkVal);
-                }
+            const record: DayRecord = existing ?? { date: dateStr, hoursWorked: 0, status: 'warning', workValue: 0 };
+            record.registration = registrationInfo;
+            // Nhiều phiếu cùng ngày thì cộng dồn, không vượt công chuẩn của ngày
+            record.workValue = parseFloat(Math.min(record.workValue + credit, Math.max(maxWorkVal, record.workValue)).toFixed(2));
 
-                if (reg.crdfd_diengiai) {
-                    existing.note = existing.note
-                        ? `${existing.note} | DK: ${reg.crdfd_diengiai}`
-                        : `DK: ${reg.crdfd_diengiai}`;
+            if (!clockedDates.has(dateStr) && record.status !== 'holiday') {
+                record.status = getRegistrationDayStatus(reg.crdfd_loaiangky, record.status);
+                if (WORKED_TYPES.includes(reg.crdfd_loaiangky)) {
+                    record.hoursWorked = Math.min(record.hoursWorked + hours, getStandardHours(d.getDay()));
                 }
             }
+
+            if (reg.crdfd_diengiai) {
+                record.note = record.note
+                    ? `${record.note} | DK: ${reg.crdfd_diengiai}`
+                    : `DK: ${reg.crdfd_diengiai}`;
+            }
+            recordsMap.set(dateStr, record);
         }
     };
 
@@ -249,82 +240,43 @@ export function getApprovalStatusText(status?: number): string {
     }
 }
 
-function mapRegistrationToStatus(type: number, hours?: number): { status: DayRecord['status'], hours: number, workVal: number } {
-    let status: DayRecord['status'] = 'normal';
-    let workVal = 1;
-    let h = hours || 8;
+/** Phiếu tính là có làm việc: cộng giờ vào ngày chưa có chấm công */
+const WORKED_TYPES = [RegistrationType.LamViecTaiNha, RegistrationType.CongTac, RegistrationType.DiTreVeSom];
 
+/** Tăng ca và nghỉ không lương không được cộng vào công chuẩn */
+function isPaidRegistration(type: number): boolean {
+    return type === RegistrationType.NghiPhep || WORKED_TYPES.includes(type);
+}
+
+function getRegistrationDayStatus(type: number, current: DayRecord['status']): DayRecord['status'] {
     switch (type) {
-        case RegistrationType.NghiPhep:
-            status = 'leave';
-            workVal = 1;
-            h = 0;
-            break;
+        case RegistrationType.NghiPhep: return 'leave';
         case RegistrationType.LamViecTaiNha:
-            status = 'normal';
-            workVal = 1;
-            break;
-        case RegistrationType.CongTac:
-            status = 'normal';
-            workVal = 1;
-            break;
-        case RegistrationType.NghiKhongLuong:
-            status = 'off';
-            workVal = 0;
-            h = 0;
-            break;
-        case RegistrationType.DiTreVeSom:
-            status = 'late';
-            break;
-        case RegistrationType.TangCa:
-            status = 'normal';
-            break;
+        case RegistrationType.CongTac: return 'normal';
+        case RegistrationType.NghiKhongLuong: return 'off';
+        case RegistrationType.DiTreVeSom: return 'late';
+        default: return current;
     }
-
-    if (hours !== undefined && hours < 8 && type !== RegistrationType.TangCa) {
-        workVal = hours / 8;
-        h = hours;
-    }
-
-    return { status, hours: h, workVal };
 }
 
 /**
- * Tính workValue từ phiếu đăng ký đã duyệt
- * Chỉ áp dụng cho các loại phiếu được tính công (nghỉ phép, WFH, công tác)
+ * Số giờ của phiếu rơi vào ngày `day`, tối đa bằng giờ chuẩn của ngày.
+ * crdfd_sogio2 là tổng giờ của cả phiếu nên chỉ dùng cho phiếu trong 1 ngày;
+ * phiếu nhiều ngày tính theo phần giao với giờ làm 8h-12h, 13h-17h (T7 chỉ buổi sáng).
  */
-function calculateRegistrationWorkValue(
-    type: number,
-    hours: number | undefined,
-    dayOfWeek: number
-): number {
-    const standardHours = getStandardHours(dayOfWeek);
-    const maxWorkVal = (dayOfWeek === 6) ? 0.5 : 1.0;
-
-    switch (type) {
-        case RegistrationType.NghiPhep:
-            // Nghỉ phép được tính công
-            if (hours !== undefined && standardHours > 0) {
-                return (hours / standardHours) * maxWorkVal;
-            }
-            return maxWorkVal;
-
-        case RegistrationType.LamViecTaiNha:
-        case RegistrationType.CongTac:
-            // WFH và Công tác: cộng thêm giờ từ phiếu đã duyệt
-            if (hours !== undefined && standardHours > 0) {
-                return (hours / standardHours) * maxWorkVal;
-            }
-            return 0;
-
-        case RegistrationType.NghiKhongLuong:
-        case RegistrationType.TangCa:
-            // Không tính vào công chuẩn
-            return 0;
-
-        default:
-            return 0;
+function getRegistrationHoursOnDay(reg: PhieuDangKy, start: Date, end: Date, day: Date): number {
+    const standardHours = getStandardHours(day.getDay());
+    if (standardHours === 0) return 0;
+    if (start.toDateString() === end.toDateString() && reg.crdfd_sogio2 != null) {
+        return Math.min(reg.crdfd_sogio2, standardHours);
     }
+
+    const at = (hour: number) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), hour).getTime();
+    const shifts = day.getDay() === 6 ? [[8, 12]] : [[8, 12], [13, 17]];
+    return shifts.reduce((total, [from, to]) => {
+        const overlap = Math.min(end.getTime(), at(to)) - Math.max(start.getTime(), at(from));
+        return total + Math.max(overlap, 0) / 3_600_000;
+    }, 0);
 }
 
 /**

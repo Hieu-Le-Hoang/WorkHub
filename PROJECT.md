@@ -59,7 +59,7 @@ flowchart TD
     end
 
     subgraph Pages["Pages by Group"]
-        Ops["Operations\nData · Reports · Fabric\nDataflow · Automate · Canvas\nConnections · AuditSettings"]
+        Ops["Operations\nData · Reports · Fabric\nDataflow · Automate · Canvas\nAuditSettings"]
         Finance["Finance\nLicense"]
         Security["Security\nSecurityPage · AuditLog\nChangeLog · Compliance"]
         Settings["Settings\nHealth · Environment\nDomains · Backups"]

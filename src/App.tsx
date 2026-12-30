@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo, Suspense, lazy } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef, Suspense, lazy } from 'react';
 import { useMsal, useIsAuthenticated } from '@azure/msal-react';
 import { InteractionStatus } from '@azure/msal-browser';
 import { Routes, Route, useLocation } from 'react-router-dom';
@@ -26,7 +26,6 @@ import { FabricPage } from '@/components/FabricPage';
 import { AutomateFlowPage } from '@/components/AutomateFlowPage';
 import { CanvasAppPage } from '@/components/CanvasAppPage';
 import { AuditSettingsPage } from '@/components/AuditSettingsPage';
-import { ConnectionsPage } from '@/components/ConnectionsPage';
 import { EnvironmentPage } from '@/components/EnvironmentPage';
 
 import { useTheme } from '@/hooks/useTheme';
@@ -187,7 +186,12 @@ function App() {
         }
     }, [isAuthenticated, accounts, instance, inProgress, employeeId]);
 
+    // Chỉ nhận response của request mới nhất (đổi tháng nhanh -> response cũ về sau ghi đè)
+    const requestIdRef = useRef(0);
+
     const loadData = useCallback(async () => {
+        const requestId = ++requestIdRef.current;
+        const isLatest = () => requestId === requestIdRef.current;
         setLoading(true);
         setError(null);
 
@@ -203,6 +207,7 @@ function App() {
                 const prevData = fetchChamCongData(token, prevDate.getFullYear(), prevDate.getMonth(), employeeId);
 
                 const [data, prevMonthData] = await Promise.all([currentData, prevData]);
+                if (!isLatest()) return;
 
                 setRecords(data);
                 // Gộp 2 tháng cho rolling alert, dedup theo date
@@ -217,12 +222,13 @@ function App() {
                 }
             }
         } catch (e) {
+            if (!isLatest()) return;
             console.error('Error loading data:', e);
             setError('Không thể tải dữ liệu từ Dataverse.');
             setRecords([]);
             setAllRecords([]);
         } finally {
-            setLoading(false);
+            if (isLatest()) setLoading(false);
         }
 
         setSelectedDate(null);
@@ -267,11 +273,15 @@ function App() {
     // Get user display name from MSAL account
     const userName = accounts[0]?.name || 'User';
 
-    // Timesheet page content
-    const TimesheetPage = () => (
+    // Các trang dưới là hàm render, không phải component: khai báo component trong App
+    // sẽ bị mount lại (mất state, fetch trùng) mỗi lần App render.
+    const renderTimesheetPage = () => (
         <>
             {error && (
-                <div className="error-banner">⚠️ {error}</div>
+                <div className="error-banner">
+                    ⚠️ {error}{' '}
+                    {isAuthenticated && <button className="btn-primary" onClick={loadData}>Thử lại</button>}
+                </div>
             )}
             {inProgress !== InteractionStatus.None && <LoadingSpinner />}
             {!isAuthenticated && inProgress === InteractionStatus.None && (
@@ -290,7 +300,7 @@ function App() {
                     )}
                 </div>
             )}
-            {isAuthenticated && !loading && (
+            {isAuthenticated && !loading && !error && (
                 <div className="content-grid">
                     <div className="calendar-section">
                         <Calendar
@@ -317,15 +327,16 @@ function App() {
     );
 
     // Management page — derives sub-view from current route
-    const ManagementPage = () => {
+    const renderManagementPage = () => {
         const subView = ROUTE_TO_MGMT_SUBVIEW[location.pathname];
         return <ManagementView activeSubView={subView} />;
     };
 
     // Leave page — derives mode from route
-    const LeavePage = ({ mode }: { mode: 'registration' | 'dntt' }) => (
+    const renderLeavePage = (mode: 'registration' | 'dntt') => (
         <Suspense fallback={<LoadingSpinner />}>
             <LeaveDashboard
+                key={mode}
                 employeeId={employeeId}
                 employeeName={employeeName}
                 year={year}
@@ -365,9 +376,9 @@ function App() {
                             <Route path={ROUTES.DASHBOARD} element={<Dashboard userName={userName} />} />
 
                             {/* Personal */}
-                            <Route path={ROUTES.PERSONAL_TIMESHEET} element={<TimesheetPage />} />
-                            <Route path={ROUTES.PERSONAL_REGISTRATION} element={<LeavePage mode="registration" />} />
-                            <Route path={ROUTES.PERSONAL_PAYMENT} element={<LeavePage mode="dntt" />} />
+                            <Route path={ROUTES.PERSONAL_TIMESHEET} element={renderTimesheetPage()} />
+                            <Route path={ROUTES.PERSONAL_REGISTRATION} element={renderLeavePage('registration')} />
+                            <Route path={ROUTES.PERSONAL_PAYMENT} element={renderLeavePage('dntt')} />
                             <Route
                                 path={ROUTES.PERSONAL_TIMESHEET_APPROVAL}
                                 element={
@@ -385,12 +396,11 @@ function App() {
                             <Route path={ROUTES.OPS_AUTOMATE} element={<AutomateFlowPage />} />
                             <Route path={ROUTES.OPS_CANVAS_APP} element={<CanvasAppPage />} />
                             <Route path={ROUTES.OPS_AUDIT_SETTINGS} element={<AuditSettingsPage />} />
-                            <Route path={ROUTES.OPS_CONNECTIONS} element={<ConnectionsPage />} />
 
 
 
                             {/* Settings */}
-                            <Route path={ROUTES.MGMT_ADMIN} element={<ManagementPage />} />
+                            <Route path={ROUTES.MGMT_ADMIN} element={renderManagementPage()} />
                             <Route path={ROUTES.OPS_HEALTH} element={<SystemHealthPage />} />
                             <Route path={ROUTES.MGMT_ENVIRONMENT} element={<EnvironmentPage />} />
                             <Route path={ROUTES.MGMT_DOMAINS} element={<DomainsPage />} />
@@ -405,7 +415,7 @@ function App() {
                             <Route path={ROUTES.OPS_CHANGELOG} element={<ChangeLogPage />} />
                             <Route path={ROUTES.MGMT_SIGNIN_LOG} element={<SignInLogPage />} />
                             <Route path={ROUTES.OPS_INCIDENTS} element={<IncidentsPage />} />
-                            <Route path={ROUTES.MGMT_COMPLIANCE} element={<ManagementPage />} />
+                            <Route path={ROUTES.MGMT_COMPLIANCE} element={renderManagementPage()} />
 
                             {/* Fallback */}
                             <Route path="*" element={<Dashboard userName={userName} />} />

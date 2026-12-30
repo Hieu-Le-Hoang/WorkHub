@@ -15,7 +15,6 @@ export const ROUTES = {
     OPS_AUTOMATE: '/operations/automate',
     OPS_CANVAS_APP: '/operations/canvas-app',
     OPS_AUDIT_SETTINGS: '/operations/audit-settings',
-    OPS_CONNECTIONS: '/operations/connections',
 
 
 
@@ -56,7 +55,6 @@ export const ROUTE_META: Record<string, { title: string; showDateNav: boolean }>
     [ROUTES.OPS_AUTOMATE]: { title: 'Automate Flow', showDateNav: false },
     [ROUTES.OPS_CANVAS_APP]: { title: 'Canvas App', showDateNav: false },
     [ROUTES.OPS_AUDIT_SETTINGS]: { title: 'Audit Settings', showDateNav: false },
-    [ROUTES.OPS_CONNECTIONS]: { title: 'Connections', showDateNav: false },
 
 
 

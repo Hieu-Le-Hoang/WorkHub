@@ -10,10 +10,10 @@ import { graphConfig } from '@/config/authConfig';
 import { useApiData } from '@/hooks/useApiData';
 
 const statusLabels: Record<string, { label: string; color: string }> = {
-    healthy: { label: 'Operational', color: '#10b981' },
-    degraded: { label: 'Degraded', color: '#f59e0b' },
-    outage: { label: 'Outage', color: '#ef4444' },
-    unknown: { label: 'Unknown', color: '#71717a' },
+    healthy: { label: 'Operational', color: 'var(--success-text)' },
+    degraded: { label: 'Degraded', color: 'var(--warning-text)' },
+    outage: { label: 'Outage', color: 'var(--danger-text)' },
+    unknown: { label: 'Unknown', color: 'var(--text-muted)' },
 };
 
 const serviceIcons: Record<string, React.ReactNode> = {
@@ -54,7 +54,7 @@ export const SystemHealthPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Services</span>
-                        <div className="billing-stat-icon" style={{ color: '#a78bfa', background: 'rgba(167, 139, 250, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--icon-purple)', background: 'color-mix(in srgb, var(--icon-purple) 10%, transparent)' }}>
                             <Activity size={20} />
                         </div>
                     </div>
@@ -63,7 +63,7 @@ export const SystemHealthPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Operational</span>
-                        <div className="billing-stat-icon" style={{ color: '#10b981', background: 'rgba(16, 185, 129, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 10%, transparent)' }}>
                             <CheckCircle size={20} />
                         </div>
                     </div>
@@ -72,7 +72,7 @@ export const SystemHealthPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Issues</span>
-                        <div className="billing-stat-icon" style={{ color: issueCount > 0 ? '#ef4444' : '#10b981', background: issueCount > 0 ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: issueCount > 0 ? 'var(--danger)' : 'var(--success)', background: issueCount > 0 ? 'color-mix(in srgb, var(--danger) 10%, transparent)' : 'color-mix(in srgb, var(--success) 10%, transparent)' }}>
                             <AlertTriangle size={20} />
                         </div>
                     </div>
@@ -81,7 +81,7 @@ export const SystemHealthPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Active Incidents</span>
-                        <div className="billing-stat-icon" style={{ color: '#f59e0b', background: 'rgba(245, 158, 11, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--warning)', background: 'color-mix(in srgb, var(--warning) 10%, transparent)' }}>
                             <Clock size={20} />
                         </div>
                     </div>
@@ -126,7 +126,7 @@ export const SystemHealthPage: React.FC = () => {
                                         <div className={`health-status-dot ${mappedStatus}`} title={statusInfo.label} />
                                     </div>
                                     <span className="health-service-desc">
-                                        <span className="license-status-badge" style={{ color: statusInfo.color, background: `${statusInfo.color}15` }}>
+                                        <span className="license-status-badge" style={{ color: statusInfo.color, background: `color-mix(in srgb, ${statusInfo.color} 10%, transparent)` }}>
                                             {statusInfo.label}
                                         </span>
                                     </span>
@@ -158,8 +158,8 @@ export const SystemHealthPage: React.FC = () => {
                                         <td>{issue.title}</td>
                                         <td>
                                             <span className="license-status-badge" style={{
-                                                color: statusLabels[mapStatus(issue.status)]?.color || '#71717a',
-                                                background: `${statusLabels[mapStatus(issue.status)]?.color || '#71717a'}15`,
+                                                color: statusLabels[mapStatus(issue.status)]?.color || 'var(--text-muted)',
+                                                background: `color-mix(in srgb, ${statusLabels[mapStatus(issue.status)]?.color || 'var(--text-muted)'} 10%, transparent)`,
                                             }}>
                                                 {issue.classification || issue.status}
                                             </span>

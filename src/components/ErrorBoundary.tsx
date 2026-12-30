@@ -34,7 +34,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 <div className="error-boundary" style={{
                     padding: '2rem',
                     textAlign: 'center',
-                    color: '#ef4444'
+                    color: 'var(--danger-text)'
                 }}>
                     <h2>⚠️ Đã xảy ra lỗi</h2>
                     <p>Ứng dụng gặp sự cố không mong muốn.</p>
@@ -42,7 +42,7 @@ export class ErrorBoundary extends Component<Props, State> {
                         <details style={{ marginTop: '1rem', textAlign: 'left' }}>
                             <summary>Chi tiết lỗi (Development)</summary>
                             <pre style={{ 
-                                background: '#f3f4f6', 
+                                background: 'var(--component-bg)', 
                                 padding: '1rem', 
                                 borderRadius: '4px',
                                 overflow: 'auto'
@@ -59,8 +59,8 @@ export class ErrorBoundary extends Component<Props, State> {
                         style={{
                             marginTop: '1rem',
                             padding: '0.5rem 1rem',
-                            backgroundColor: '#3b82f6',
-                            color: 'white',
+                            backgroundColor: 'var(--accent-primary)',
+                            color: 'var(--on-accent)',
                             border: 'none',
                             borderRadius: '4px',
                             cursor: 'pointer'

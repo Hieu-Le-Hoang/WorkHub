@@ -2,15 +2,13 @@ import React from 'react';
 import { Zap, GitBranch, ArrowRight, Loader2 } from 'lucide-react';
 import type { FlowStructure } from '@/services/azure/flowAnalyticsService';
 
-/* ─── Design Tokens (Midnight Architect) ─── */
+/* Màu theo token của theme (src/index.css) */
 const MA = {
-    card:         '#181f31',
-    cardHigh:     '#232a3c',
-    cardHighest:  '#2e3447',
-    primary:      '#7cd2ed',
-    primaryCtr:   '#409cb5',
-    text:         '#dce1fb',
-    textMuted:    '#889296',
+    cardHigh:     'var(--fill-subtle)',
+    cardHighest:  'var(--fill-hover)',
+    primary:      'var(--accent-primary)',
+    text:         'var(--text-primary)',
+    textMuted:    'var(--text-muted)',
 } as const;
 
 interface Props {
@@ -42,11 +40,11 @@ export const FlowStructureViewer: React.FC<Props> = ({ structure, loading }) => 
             {structure.trigger && (
                 <div
                     className="flex items-center gap-2.5 p-3 rounded-xl"
-                    style={{ background: `${MA.primaryCtr}12` }}
+                    style={{ background: 'var(--accent-glow-soft)' }}
                 >
                     <div
                         className="w-7 h-7 rounded-lg flex items-center justify-center shrink-0"
-                        style={{ background: `${MA.primaryCtr}25` }}
+                        style={{ background: 'var(--accent-glow-soft)' }}
                     >
                         <Zap size={14} style={{ color: MA.primary }} />
                     </div>

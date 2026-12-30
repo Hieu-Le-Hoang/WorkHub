@@ -13,21 +13,21 @@ interface WorkSummaryProps {
 const ALERT_CONFIG: Record<string, { color: string; bg: string; border: string; icon: string }> = {
     missing: {
         icon: '🚫',
-        color: '#fb923c',
-        bg: 'rgba(249,115,22,0.08)',
-        border: 'rgba(249,115,22,0.3)',
+        color: 'var(--warning-text)',
+        bg: 'color-mix(in srgb, var(--warning) 8%, transparent)',
+        border: 'color-mix(in srgb, var(--warning) 30%, transparent)',
     },
     'no-checkin': {
         icon: '⏱️',
-        color: '#f87171',
-        bg: 'rgba(239,68,68,0.08)',
-        border: 'rgba(239,68,68,0.3)',
+        color: 'var(--danger-text)',
+        bg: 'color-mix(in srgb, var(--danger) 8%, transparent)',
+        border: 'color-mix(in srgb, var(--danger) 30%, transparent)',
     },
     insufficient: {
         icon: '⚠️',
-        color: '#fbbf24',
-        bg: 'rgba(245,158,11,0.08)',
-        border: 'rgba(245,158,11,0.3)',
+        color: 'var(--warning-text)',
+        bg: 'color-mix(in srgb, var(--warning) 8%, transparent)',
+        border: 'color-mix(in srgb, var(--warning) 30%, transparent)',
     },
 };
 
@@ -74,9 +74,9 @@ export const WorkSummary: React.FC<WorkSummaryProps> = React.memo(({ summary, ye
         : 0;
 
     const getProgressColor = (): string => {
-        if (percentage >= 100) return '#10b981';
-        if (percentage >= 80) return '#f59e0b';
-        return '#ef4444';
+        if (percentage >= 100) return 'var(--success)';
+        if (percentage >= 80) return 'var(--warning)';
+        return 'var(--danger)';
     };
 
     const formatDate = (dateStr: string): string => {

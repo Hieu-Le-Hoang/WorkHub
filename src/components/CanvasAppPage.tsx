@@ -103,28 +103,28 @@ export const CanvasAppPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Total Apps</span>
-                        <AppWindow size={16} style={{ color: '#a78bfa' }} />
+                        <AppWindow size={16} style={{ color: 'var(--icon-purple)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && apps.length === 0 ? '...' : apps.length}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Published</span>
-                        <CheckCircle size={16} style={{ color: '#10b981' }} />
+                        <CheckCircle size={16} style={{ color: 'var(--success)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && apps.length === 0 ? '...' : publishedCount}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Shared Users</span>
-                        <Users size={16} style={{ color: '#60a5fa' }} />
+                        <Users size={16} style={{ color: 'var(--icon-blue)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && apps.length === 0 ? '...' : totalSharedUsers}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Owners</span>
-                        <Users size={16} style={{ color: '#f59e0b' }} />
+                        <Users size={16} style={{ color: 'var(--warning)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && apps.length === 0 ? '...' : new Set(apps.map(a => a.owner.displayName || a.owner.email)).size}</span>
                 </div>
@@ -190,20 +190,20 @@ export const CanvasAppPage: React.FC = () => {
                                                         <td className="billing-table-name">{app.displayName}</td>
                                                         <td>
                                                             <span className="status-badge" style={{
-                                                                color: '#a78bfa',
-                                                                background: 'rgba(167,139,250,0.08)',
-                                                                border: '1px solid rgba(167,139,250,0.4)',
-                                                                boxShadow: '0 0 8px rgba(167,139,250,0.2)',
+                                                                color: 'var(--icon-purple-text)',
+                                                                background: 'color-mix(in srgb, var(--icon-purple) 8%, transparent)',
+                                                                border: '1px solid color-mix(in srgb, var(--icon-purple) 40%, transparent)',
+                                                                boxShadow: '0 0 8px color-mix(in srgb, var(--icon-purple) calc(var(--glow) * 0.2), transparent)',
                                                             }}>
                                                                 {app.appType || 'Canvas App'}
                                                             </span>
                                                         </td>
                                                         <td>
                                                             <span className="status-badge" style={{
-                                                                color: app.status === 'Published' ? '#10b981' : '#f59e0b',
-                                                                background: app.status === 'Published' ? 'rgba(16,185,129,0.08)' : 'rgba(245,158,11,0.08)',
-                                                                border: `1px solid ${app.status === 'Published' ? 'rgba(16,185,129,0.45)' : 'rgba(245,158,11,0.45)'}`,
-                                                                boxShadow: app.status === 'Published' ? '0 0 8px rgba(16,185,129,0.25)' : '0 0 8px rgba(245,158,11,0.25)',
+                                                                color: app.status === 'Published' ? 'var(--success-text)' : 'var(--warning-text)',
+                                                                background: app.status === 'Published' ? 'color-mix(in srgb, var(--success) 8%, transparent)' : 'color-mix(in srgb, var(--warning) 8%, transparent)',
+                                                                border: `1px solid ${app.status === 'Published' ? 'color-mix(in srgb, var(--success) 45%, transparent)' : 'color-mix(in srgb, var(--warning) 45%, transparent)'}`,
+                                                                boxShadow: app.status === 'Published' ? '0 0 8px color-mix(in srgb, var(--success) calc(var(--glow) * 0.25), transparent)' : '0 0 8px color-mix(in srgb, var(--warning) calc(var(--glow) * 0.25), transparent)',
                                                             }}>
                                                                 {app.status === 'Published' ? <CheckCircle size={12} /> : <XCircle size={12} />}
                                                                 {app.status || 'Published'}
@@ -223,7 +223,7 @@ export const CanvasAppPage: React.FC = () => {
                                                                     opacity: deletingId === app.id ? 0.3 : 0.5,
                                                                     transition: 'all 0.15s',
                                                                 }}
-                                                                onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = '#ef4444'; }}
+                                                                onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--danger)'; }}
                                                                 onMouseLeave={e => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.color = 'var(--text-secondary)'; }}
                                                             >
                                                                 {deletingId === app.id ? <RefreshCw size={14} className="spin" /> : <Trash2 size={14} />}
@@ -264,7 +264,7 @@ export const CanvasAppPage: React.FC = () => {
                                         <a href={getAppMakerUrl(selectedItem.id)}
                                             target="_blank" rel="noopener noreferrer"
                                             title="Mở trong Maker Portal"
-                                            style={{ color: '#a78bfa', lineHeight: 0 }}
+                                            style={{ color: 'var(--icon-purple)', lineHeight: 0 }}
                                         >
                                             <ExternalLink size={14} />
                                         </a>
@@ -272,7 +272,7 @@ export const CanvasAppPage: React.FC = () => {
                                             <a href={selectedItem.appPlayUri}
                                                 target="_blank" rel="noopener noreferrer"
                                                 title="Play App"
-                                                style={{ color: '#10b981', lineHeight: 0 }}
+                                                style={{ color: 'var(--success-text)', lineHeight: 0 }}
                                             >
                                                 <Play size={14} />
                                             </a>
@@ -284,8 +284,8 @@ export const CanvasAppPage: React.FC = () => {
                                     <div className="detail-meta-item"><div className="meta-label">App ID</div><div className="meta-value" style={{ fontSize: '0.72rem', wordBreak: 'break-all' }}>{selectedItem.id}</div></div>
                                     <div className="detail-meta-item"><div className="meta-label">Status</div><div className="meta-value">
                                         <span className="status-badge" style={{
-                                            color: selectedItem.status === 'Published' ? '#10b981' : '#f59e0b',
-                                            background: selectedItem.status === 'Published' ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)',
+                                            color: selectedItem.status === 'Published' ? 'var(--success-text)' : 'var(--warning-text)',
+                                            background: selectedItem.status === 'Published' ? 'color-mix(in srgb, var(--success) 10%, transparent)' : 'color-mix(in srgb, var(--warning) 10%, transparent)',
                                         }}>
                                             {selectedItem.status === 'Published' ? <CheckCircle size={12} /> : <XCircle size={12} />}
                                             {selectedItem.status || 'Published'}

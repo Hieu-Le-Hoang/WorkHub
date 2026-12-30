@@ -137,21 +137,21 @@ export const AuditSettingsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Custom Tables</span>
-                        <Database size={16} style={{ color: '#a78bfa' }} />
+                        <Database size={16} style={{ color: 'var(--icon-purple)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loadedRef.current ? '...' : tables.length}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Audit ON</span>
-                        <ShieldCheck size={16} style={{ color: '#10b981' }} />
+                        <ShieldCheck size={16} style={{ color: 'var(--success)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loadedRef.current ? '...' : auditOnCount}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Audit OFF</span>
-                        <ShieldOff size={16} style={{ color: '#ef4444' }} />
+                        <ShieldOff size={16} style={{ color: 'var(--danger)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loadedRef.current ? '...' : auditOffCount}</span>
                 </div>
@@ -226,7 +226,7 @@ export const AuditSettingsPage: React.FC = () => {
                                         <td className="billing-table-type" style={{ fontFamily: 'monospace' }}>{table.logicalName}</td>
                                         <td style={{ textAlign: 'center' }}>
                                             {table.detail
-                                                ? <span style={{ fontSize: '0.75rem', color: table.detail.auditedColumns.length > 0 ? '#a78bfa' : 'var(--text-muted)' }}>{table.detail.auditedColumns.length}</span>
+                                                ? <span style={{ fontSize: '0.75rem', color: table.detail.auditedColumns.length > 0 ? 'var(--icon-purple-text)' : 'var(--text-muted)' }}>{table.detail.auditedColumns.length}</span>
                                                 : <span className="billing-stat-label" style={{ color: 'var(--text-muted)' }}>—</span>
                                             }
                                         </td>

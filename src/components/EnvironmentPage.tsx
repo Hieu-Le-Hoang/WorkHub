@@ -52,14 +52,14 @@ export const EnvironmentPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Environments</span>
-                        <Server size={16} style={{ color: '#a78bfa' }} />
+                        <Server size={16} style={{ color: 'var(--icon-purple)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loaded ? '...' : envs.length}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Active</span>
-                        <CheckCircle size={16} style={{ color: '#10b981' }} />
+                        <CheckCircle size={16} style={{ color: 'var(--success)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loaded ? '...' : activeCount}</span>
                 </div>
@@ -109,8 +109,8 @@ export const EnvironmentPage: React.FC = () => {
                                         <td className="billing-table-name">{env.name}</td>
                                         <td>
                                             <span className="status-badge" style={{
-                                                color: (env.state === 'Succeeded' || env.state === 'Ready') ? '#10b981' : '#f59e0b',
-                                                background: (env.state === 'Succeeded' || env.state === 'Ready') ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)',
+                                                color: (env.state === 'Succeeded' || env.state === 'Ready') ? 'var(--success-text)' : 'var(--warning-text)',
+                                                background: (env.state === 'Succeeded' || env.state === 'Ready') ? 'color-mix(in srgb, var(--success) 10%, transparent)' : 'color-mix(in srgb, var(--warning) 10%, transparent)',
                                             }}>
                                                 {(env.state === 'Succeeded' || env.state === 'Ready') ? <CheckCircle size={12} /> : <Clock size={12} />}
                                                 {env.state}
@@ -121,7 +121,7 @@ export const EnvironmentPage: React.FC = () => {
                                             {env.urlName ? (
                                                 <a href={`https://${env.urlName}.crm5.dynamics.com`} target="_blank" rel="noopener noreferrer"
                                                     onClick={e => e.stopPropagation()}
-                                                    style={{ color: '#a78bfa', fontSize: '0.75rem' }}
+                                                    style={{ color: 'var(--icon-purple-text)', fontSize: '0.75rem' }}
                                                 >
                                                     <Globe size={12} style={{ marginRight: 4 }} />
                                                     {env.urlName}
@@ -159,8 +159,8 @@ export const EnvironmentPage: React.FC = () => {
                                     <div className="detail-meta-item"><div className="meta-label">Unique Name</div><div className="meta-value" style={{ fontSize: '0.72rem' }}>{selectedEnv.uniqueName || '—'}</div></div>
                                     <div className="detail-meta-item"><div className="meta-label">Status</div><div className="meta-value">
                                         <span className="status-badge" style={{
-                                            color: (selectedEnv.state === 'Succeeded' || selectedEnv.state === 'Ready') ? '#10b981' : '#f59e0b',
-                                            background: (selectedEnv.state === 'Succeeded' || selectedEnv.state === 'Ready') ? 'rgba(16,185,129,0.1)' : 'rgba(245,158,11,0.1)',
+                                            color: (selectedEnv.state === 'Succeeded' || selectedEnv.state === 'Ready') ? 'var(--success-text)' : 'var(--warning-text)',
+                                            background: (selectedEnv.state === 'Succeeded' || selectedEnv.state === 'Ready') ? 'color-mix(in srgb, var(--success) 10%, transparent)' : 'color-mix(in srgb, var(--warning) 10%, transparent)',
                                         }}>
                                             {selectedEnv.state}
                                         </span>
@@ -168,7 +168,7 @@ export const EnvironmentPage: React.FC = () => {
                                     <div className="detail-meta-item"><div className="meta-label">Version</div><div className="meta-value">{selectedEnv.version || '—'}</div></div>
                                     <div className="detail-meta-item"><div className="meta-label">URL</div><div className="meta-value">
                                         {selectedEnv.urlName ? (
-                                            <a href={`https://${selectedEnv.urlName}.crm5.dynamics.com`} target="_blank" rel="noopener noreferrer" style={{ color: '#a78bfa', fontSize: '0.72rem' }}>
+                                            <a href={`https://${selectedEnv.urlName}.crm5.dynamics.com`} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--icon-purple-text)', fontSize: '0.72rem' }}>
                                                 {selectedEnv.urlName}.crm5.dynamics.com
                                             </a>
                                         ) : '—'}

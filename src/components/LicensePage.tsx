@@ -19,10 +19,10 @@ const portalLinks = [
 ];
 
 const statusColors: Record<string, { color: string; bg: string; label: string }> = {
-    success: { color: '#10b981', bg: 'rgba(16, 185, 129, 0.1)', label: 'Active' },
-    warning: { color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.1)', label: 'Warning' },
-    suspended: { color: '#ef4444', bg: 'rgba(239, 68, 68, 0.1)', label: 'Suspended' },
-    disabled: { color: '#71717a', bg: 'rgba(113, 113, 122, 0.1)', label: 'Disabled' },
+    success: { color: 'var(--success-text)', bg: 'color-mix(in srgb, var(--success) 10%, transparent)', label: 'Active' },
+    warning: { color: 'var(--warning-text)', bg: 'color-mix(in srgb, var(--warning) 10%, transparent)', label: 'Warning' },
+    suspended: { color: 'var(--danger-text)', bg: 'color-mix(in srgb, var(--danger) 10%, transparent)', label: 'Suspended' },
+    disabled: { color: 'var(--text-muted)', bg: 'color-mix(in srgb, var(--text-muted) 10%, transparent)', label: 'Disabled' },
 };
 
 export const LicensePage: React.FC = () => {
@@ -81,28 +81,28 @@ export const LicensePage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Total SKUs</span>
-                        <div className="billing-stat-icon" style={{ color: '#a78bfa', background: 'rgba(167, 139, 250, 0.1)' }}><Package size={20} /></div>
+                        <div className="billing-stat-icon" style={{ color: 'var(--icon-purple)', background: 'color-mix(in srgb, var(--icon-purple) 10%, transparent)' }}><Package size={20} /></div>
                     </div>
                     <span className="billing-stat-value">{loading ? '...' : data ? data.totalSkus : '—'}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Total Seats</span>
-                        <div className="billing-stat-icon" style={{ color: '#60a5fa', background: 'rgba(96, 165, 250, 0.1)' }}><Users size={20} /></div>
+                        <div className="billing-stat-icon" style={{ color: 'var(--icon-blue)', background: 'color-mix(in srgb, var(--icon-blue) 10%, transparent)' }}><Users size={20} /></div>
                     </div>
                     <span className="billing-stat-value">{loading ? '...' : data ? data.totalSeats.toLocaleString() : '—'}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Assigned</span>
-                        <div className="billing-stat-icon" style={{ color: '#10b981', background: 'rgba(16, 185, 129, 0.1)' }}><CheckCircle size={20} /></div>
+                        <div className="billing-stat-icon" style={{ color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 10%, transparent)' }}><CheckCircle size={20} /></div>
                     </div>
                     <span className="billing-stat-value">{loading ? '...' : data ? data.assignedSeats.toLocaleString() : '—'}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Usage</span>
-                        <div className="billing-stat-icon" style={{ color: '#f59e0b', background: 'rgba(245, 158, 11, 0.1)' }}><Key size={20} /></div>
+                        <div className="billing-stat-icon" style={{ color: 'var(--warning)', background: 'color-mix(in srgb, var(--warning) 10%, transparent)' }}><Key size={20} /></div>
                     </div>
                     <span className="billing-stat-value">{loading ? '...' : data ? `${data.usagePercent.toFixed(0)}%` : '—'}</span>
                 </div>
@@ -187,7 +187,7 @@ export const LicensePage: React.FC = () => {
                                                         className="billing-share-fill"
                                                         style={{
                                                             width: `${usagePercent}%`,
-                                                            background: usagePercent > 90 ? '#ef4444' : usagePercent > 70 ? '#f59e0b' : 'var(--accent-primary)',
+                                                            background: usagePercent > 90 ? 'var(--danger)' : usagePercent > 70 ? 'var(--warning)' : 'var(--accent-primary)',
                                                         }}
                                                     />
                                                 </div>

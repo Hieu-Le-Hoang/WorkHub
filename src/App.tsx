@@ -29,6 +29,7 @@ import { AuditSettingsPage } from '@/components/AuditSettingsPage';
 import { ConnectionsPage } from '@/components/ConnectionsPage';
 import { EnvironmentPage } from '@/components/EnvironmentPage';
 
+import { useTheme } from '@/hooks/useTheme';
 import { ROUTE_META, ROUTE_TO_MGMT_SUBVIEW, ROUTES } from '@/routes';
 
 // Lazy load heavy components
@@ -80,6 +81,7 @@ function App() {
     const { instance, accounts, inProgress } = useMsal();
     const isAuthenticated = useIsAuthenticated();
     const location = useLocation();
+    const theme = useTheme();
 
     const today = new Date();
     const [year, setYear] = useState(today.getFullYear());
@@ -421,7 +423,7 @@ function App() {
                 )}
 
                 <Toaster
-                    theme="dark"
+                    theme={theme}
                     position="bottom-right"
                     toastOptions={{
                         style: {

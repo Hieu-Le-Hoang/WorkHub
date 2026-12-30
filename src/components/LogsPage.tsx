@@ -326,10 +326,10 @@ export const LogsPage: React.FC = () => {
 
     const getActionStyle = (action: string) => {
         switch (action) {
-            case 'CREATE': return { color: '#10b981', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.45)', boxShadow: '0 0 8px rgba(16,185,129,0.25)' };
-            case 'UPDATE': return { color: '#22d3ee', background: 'rgba(34,211,238,0.08)', border: '1px solid rgba(34,211,238,0.4)', boxShadow: '0 0 8px rgba(34,211,238,0.2)' };
-            case 'DELETE': return { color: '#ef4444', background: 'rgba(239,68,68,0.08)', border: '1px solid rgba(239,68,68,0.45)', boxShadow: '0 0 8px rgba(239,68,68,0.25)' };
-            default: return { color: '#71717a', background: 'rgba(113,113,122,0.08)', border: '1px solid rgba(113,113,122,0.3)' };
+            case 'CREATE': return { color: 'var(--success-text)', background: 'color-mix(in srgb, var(--success) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--success) 45%, transparent)', boxShadow: '0 0 8px color-mix(in srgb, var(--success) calc(var(--glow) * 0.25), transparent)' };
+            case 'UPDATE': return { color: 'var(--accent-primary)', background: 'color-mix(in srgb, var(--accent-primary) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--accent-primary) 40%, transparent)', boxShadow: '0 0 8px color-mix(in srgb, var(--accent-primary) calc(var(--glow) * 0.2), transparent)' };
+            case 'DELETE': return { color: 'var(--danger-text)', background: 'color-mix(in srgb, var(--danger) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--danger) 45%, transparent)', boxShadow: '0 0 8px color-mix(in srgb, var(--danger) calc(var(--glow) * 0.25), transparent)' };
+            default: return { color: 'var(--text-muted)', background: 'color-mix(in srgb, var(--text-muted) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--text-muted) 30%, transparent)' };
         }
     };
 
@@ -340,28 +340,28 @@ export const LogsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Total Records</span>
-                        <div className="billing-stat-icon" style={{ color: '#a78bfa', background: 'rgba(167, 139, 250, 0.1)' }}><FileText size={20} /></div>
+                        <div className="billing-stat-icon" style={{ color: 'var(--icon-purple)', background: 'color-mix(in srgb, var(--icon-purple) 10%, transparent)' }}><FileText size={20} /></div>
                     </div>
                     <span className="billing-stat-value">{state.hasSearched ? state.totalCount.toLocaleString() : '—'}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Current Page</span>
-                        <div className="billing-stat-icon" style={{ color: '#3b82f6', background: 'rgba(59, 130, 246, 0.1)' }}><Filter size={20} /></div>
+                        <div className="billing-stat-icon" style={{ color: 'var(--icon-blue)', background: 'color-mix(in srgb, var(--icon-blue) 10%, transparent)' }}><Filter size={20} /></div>
                     </div>
                     <span className="billing-stat-value">{state.hasSearched ? `${state.currentPage}/${totalPages || 1}` : '—'}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Tables Available</span>
-                        <div className="billing-stat-icon" style={{ color: '#10b981', background: 'rgba(16, 185, 129, 0.1)' }}><FileText size={20} /></div>
+                        <div className="billing-stat-icon" style={{ color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 10%, transparent)' }}><FileText size={20} /></div>
                     </div>
                     <span className="billing-stat-value">{tablesLoading ? '...' : tables.length}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Page Size</span>
-                        <div className="billing-stat-icon" style={{ color: '#f59e0b', background: 'rgba(245, 158, 11, 0.1)' }}><FileText size={20} /></div>
+                        <div className="billing-stat-icon" style={{ color: 'var(--warning)', background: 'color-mix(in srgb, var(--warning) 10%, transparent)' }}><FileText size={20} /></div>
                     </div>
                     <span className="billing-stat-value">{filters.pageSize}</span>
                 </div>
@@ -396,7 +396,7 @@ export const LogsPage: React.FC = () => {
                         </button>
                         {tableDropdownOpen && !tablesLoading && (
                             <div className="audit-table-dropdown">
-                                <div style={{ padding: '0.5rem', borderBottom: '1px solid var(--border-color, rgba(255,255,255,0.06))' }}>
+                                <div style={{ padding: '0.5rem', borderBottom: '1px solid var(--border)' }}>
                                     <input
                                         type="text"
                                         placeholder="Search tables..."
@@ -622,7 +622,7 @@ export const LogsPage: React.FC = () => {
                                                 title={`Copy: ${log.recordId}`}
                                                 style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', padding: '0.25rem' }}
                                             >
-                                                {copiedId === log.id ? <Check size={14} style={{ color: '#10b981' }} /> : <Copy size={14} style={{ opacity: 0.4 }} />}
+                                                {copiedId === log.id ? <Check size={14} style={{ color: 'var(--success)' }} /> : <Copy size={14} style={{ opacity: 0.4 }} />}
                                             </button>
                                         </td>
                                     </tr>

@@ -2,7 +2,7 @@
 type: Guideline
 title: WorkHub Admin Page — Design Pattern
 description: Hướng dẫn và tiêu chuẩn thiết kế UI/UX cho toàn bộ các trang trong hệ thống WorkHub
-timestamp: 2026-10-20T00:00:00Z
+timestamp: 2026-12-30T00:00:00Z
 owner: Hiếu Lê
 status: active
 ---
@@ -10,86 +10,44 @@ status: active
 # WorkHub Admin Page — Design Pattern
 
 > Template chuẩn cho tất cả admin/management pages trong WorkHub.
-> **Last Updated**: 2026-12-07
+> **Last Updated**: 2026-12-30
 
 ---
 
-## Theme đang bật — Titanium ✅ (2026-12-07)
+## Theme — Admin Pattern ✅ (2026-12-30)
 
-> Xám kim loại + kính mờ, ánh bạc. Là **lớp override** nằm trên theme Dark Glassmorphism bên dưới, không sửa token gốc.
+> Hai theme **light** (mặc định) và **dark** (gunmetal), một accent cyan, bề mặt đặc. Màu lấy từ Admin Pattern `1798603233-17f1` (skill `admin-pattern`).
+> Thay theme Titanium. Chỉ lấy **màu**; layout, font, cỡ chữ và bo góc giữ theo WorkHub.
 
-- **Bật/tắt**: attribute `data-theme="titanium"` trên `<html>` (`index.html`). Bỏ attribute → app quay về theme teal-tím (Dark Glassmorphism).
-- **Code**: block **TITANIUM THEME** cuối `src/index.css`, mọi selector bắt đầu bằng `[data-theme="titanium"]`.
-- **Backup**: git tag `theme/teal-violet-backup` = commit cuối cùng trước khi thêm Titanium.
-
-| Thành phần | Style |
-|---|---|
-| Bề mặt card / lịch / ô ngày | `--bg-card` `.045`, `--component-bg` `.035`, `--item-bg` `.03` (trắng α) — giữ thấp vì các lớp chồng nhau cộng dồn độ sáng |
-| Nền `.app` | `linear-gradient(145deg, #2f3236, #26282b, #1f2124)` + vân kim loại chải mờ + ánh bạc góc trên trái |
-| Orb `.app::after` | 4 vệt sáng bạc/trắng α `.06–.09`, trôi 30s, tắt khi `prefers-reduced-motion` |
-| Sidebar / main-layout | Kính gradient `rgba(255,255,255,.05 → .02)`, viền `.1`, mép trên sáng `.14`, mép dưới tối |
-| Blur | `--glass-blur: 12px` cho panel lớn, `5px` cho `.stat-strip` / `.qa-card` |
-| Accent | `--accent-primary: #d1d5db` (bạc), `--accent-secondary: #f3f4f6` |
-| Logo `.sidebar-logo` | Chữ gradient bạc `#fff → #c9ced5 → #8e959e` |
-| Nav active | Pill bạc `rgba(255,255,255,.16 → .07)`, vạch trái gradient bạc, không glow |
-| Nút icon + chữ (`button:has(> svg + span)`) | Kính bạc mờ `rgba(255,255,255,.13 → .05)`, viền `.16`, chữ sáng. Không dùng nền bạc đặc vì rule global này bắt cả nút thường (nhóm report, tab…). `.nav-item` được loại ra, giữ kiểu menu |
-| Input focus | Viền + ring bạc `rgba(229,231,235,…)` |
-| Icon tile / stat | Giữ màu riêng (purple, blue, red…), nổi trên nền xám |
-| Lịch nghỉ / lễ | Viền trái giữ xanh `#38bdf8` (khớp legend + badge), không theo accent bạc |
-
-Còn khoảng 50 chỗ hardcode cyan `rgba(34,211,238,…)` rải rác trong `index.css` chưa override → có thể lộ màu xanh ở vài trang phụ.
-
----
-
-## Surface Style — Dark Glassmorphism (theme gốc, tắt khi bật Titanium) (2026-12-02)
-
-> Kính mờ (frosted glass) trên nền **aurora gradient** navy → teal. Thay Gunmetal `#2c3036`/`#3a3f47` (2026-10-28) vì bề mặt xám đặc nhìn phẳng, đơn điệu.
-> Mọi màu nền/chữ lấy từ token trong `:root` (`src/index.css`) — **không hardcode** hex/rgba cho bề mặt. Bề mặt = trắng trong suốt (`rgba(255,255,255,α)`), KHÔNG dùng màu đặc — kính cần nhìn xuyên được xuống nền gradient.
-
-### Nền (aurora gradient)
-
-`.app` = nền base `linear-gradient(135deg, #0b1f36, #0c2a3d, #0a1830)` + 4 vệt sáng `radial-gradient` ở 4 góc (teal, blue, indigo, cyan). Lớp `.app::after` là orb trôi chậm (30s). Lưới cyberpunk `.app::before` đã tắt.
+- **Token**: hai block `[data-theme="light"]` và `[data-theme="dark"]` đầu `src/index.css`. Đây là chỗ **duy nhất** được viết hex/rgba; nơi khác dùng `var(--token)`.
+- **Đổi theme**: nút `.theme-toggle` trên Header. `public/theme.js` (copy từ skill, không sửa tay) đặt `data-theme` trước khi trang vẽ và nhớ lựa chọn trong `localStorage`.
+- **Đọc theme trong React**: hook `useTheme` (`src/hooks/useTheme.ts`).
+- **Style dùng chung**: block **ADMIN PATTERN** cuối `src/index.css`.
 
 ### Bề mặt & chữ
 
-| Token | Giá trị | Dùng cho |
-|---|---|---|
-| `--bg-primary` | `#0a1628` | Nền fallback (page) |
-| `--sidebar-bg` | `rgba(255,255,255,.06)` | Sidebar |
-| `--main-layout-bg` | `rgba(255,255,255,.035)` | Khung chính |
-| `--bg-card` / `--component-bg` | `rgba(255,255,255,.07)` | Card, box bên trong |
-| `--item-bg` / `--bg-header` | `.05` / `.06` | Item, header |
-| `--bg-hover` | `rgba(255,255,255,.12)` | Hover |
-| `--bg-secondary` | `rgba(255,255,255,.04)` | Lớp mờ |
-| `--bg-input` | `rgba(6,14,28,.45)` | Input / search — kính **tối** để chữ nhập nổi |
-| `--text-primary` | `#f1f6fb` | Chữ chính |
-| `--text-secondary` | `#d3dee8` | Chữ phụ, menu sidebar |
-| `--text-muted` | `#a9bccc` | Chữ mờ, label, group header |
-| `--border` / `--border-cell` | `rgba(255,255,255,.1)` / `.08` | Viền trung tính (divider, ô lưới) |
-| `--accent-primary` | `#22d3ee` (cyan) | Accent — giữ nguyên |
+| Token | Light | Dark | Dùng cho |
+|---|---|---|---|
+| `--bg-primary` | `#dde1e7` | `#2c3036` | Nền trang |
+| `--bg-card` | `#ffffff` | `#3a3f47` | Sidebar, khung chính, card, bảng, popup |
+| `--component-bg` | `#e4e8ee` | `#464c55` | Box bên trong, KPI strip, header bảng |
+| `--fill-subtle` / `--fill-hover` | xám mờ | trắng mờ | Ô phụ / hover |
+| `--text-primary` / `--text-secondary` / `--text-muted` | `#1f2328` / `#3d444d` / `#59616b` | `#f5f5f5` / `#d4d4d4` / `#c2c2c2` | Chữ chính / phụ / label |
+| `--accent-primary` | `#0b677f` | `#22d3ee` | Chỗ đang chọn, bấm được |
+| `--on-accent` | `#ffffff` | `#2c3036` | Chữ trên nền accent |
 
-`--glass-opacity: 1` (độ trong đã nằm sẵn trong alpha của token), `--glass-blur: 22px`. Sidebar / main-layout / header thêm `saturate(140%)` cho màu nền xuyên qua tươi hơn.
+### Quy tắc màu
+
+- **Chữ và icon dùng token khác nhau**: icon, viền, chấm dùng `--success` / `--warning` / `--danger`; chữ dùng `--success-text` / `--warning-text` / `--danger-text`. Tím và xanh dương: icon `--icon-purple` / `--icon-blue`, chữ thêm đuôi `-text`. Chữ phải đạt 4.5:1 ở cả hai theme.
+- **Nền mờ theo màu**: `color-mix(in srgb, var(--success) 10%, transparent)`, không viết rgba.
+- **Glow chỉ có ở dark**: nhân độ đậm với `--glow` (light `0%`, dark `100%`), vd `color-mix(in srgb, var(--success) calc(var(--glow) * 0.25), transparent)`.
+- **Không** gradient nền, blur, vệt sáng trôi hay nhấp nháy.
 
 ### Viền + đổ bóng card/panel
 
-| Token | Giá trị |
-|---|---|
-| `--border-card` | `rgba(255,255,255,0.14)` — viền trắng mảnh |
-| `--shadow-raised` | `0 8px 24px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.14)` — highlight mép trên = "cạnh kính" |
-
-- **Áp tự động** qua rule "PRIORITY FIX #1" cuối `index.css`: mọi class chứa chữ `card` + các panel `.calendar`, `.work-summary`, `.table-wrapper`, `.list-view-table-wrapper`, `.billing-section`.
+- **Áp tự động** qua rule "PRIORITY FIX #1" trong `index.css`: mọi class chứa chữ `card` + các panel `.calendar`, `.work-summary`, `.list-view-table-wrapper`, `.billing-section`.
 - Panel/section mới cần viền + bóng → thêm selector vào rule đó, hoặc tự dùng `border: 1px solid var(--border-card); box-shadow: var(--shadow-raised);`.
-- Hover card (block **GLASS THEME** cuối `index.css`): nhấc `translateY(-2px)`, viền `rgba(255,255,255,.24)`, bóng `0 14px 32px rgba(0,0,0,.3)`.
-
-### Điểm nhấn (block GLASS THEME cuối `index.css`)
-
-| Thành phần | Style |
-|---|---|
-| CTA button | Gradient `#0891b2 → #2563eb`, chữ trắng, bóng xanh mềm — không dùng chữ tối trên cyan |
-| Nav active (sidebar) | Pill kính gradient cyan→blue `.22`, chữ trắng, không glow |
-| Section title | Chữ trắng `.72`, không `text-shadow`; thanh trái gradient `#5eead4 → #3b82f6` |
-| Input focus | Viền `rgba(94,234,212,.55)` + ring `3px rgba(94,234,212,.15)` |
-| Đã bỏ | Neon glow, góc "circuit" nhấp nháy, lưới nền |
+- Hover card: nhấc `translateY(-2px)`, viền `--border-control`, bóng `--shadow-hover`. Popup dùng `--shadow`.
 
 ### Bo góc
 
@@ -101,14 +59,9 @@ Còn khoảng 50 chỗ hardcode cyan `rgba(34,211,238,…)` rải rác trong `in
 
 Card/panel luôn dùng token, không hardcode.
 
-### ⚠️ Lưu ý khi dùng kính
-
-- **Popup / modal / dropdown**: dùng nền đặc `--bg-primary`, không dùng kính (`--glass`, `--bg-card`, `backdrop-filter`) — nền trong suốt làm chữ bị lẫn với nội dung bên dưới.
-- **Hiệu năng**: `backdrop-filter` tốn GPU — không lồng quá nhiều lớp blur trong danh sách dài (bảng ảo, list hàng trăm item).
-
 ### Panel phụ bên trong page (vd tree bên trái Reports)
 
-Nền `var(--sidebar-glass)`, chữ item `--text-secondary`, group header `--text-muted`, hover `--text-primary`, active = cyan accent. Không dùng nền navy `rgba(5,12,26,…)`.
+Nền `--bg-card`, chữ item `--text-secondary`, group header `--text-muted`, hover `--text-primary`, active = cyan accent.
 
 ### ⚠️ Gotcha — rule global `[class*="card"]`
 
@@ -117,6 +70,7 @@ Rule này match **mọi class có chữ "card"**, kể cả phần tử con → 
 - Phần tử con đặt tên dạng `xxx-card-yyy` / `card-yyy` (vd `stat-card-header`, `card-value`) — rule đã loại trừ `[class*="card-"]`.
 - Card cần tự quản lý viền/bóng (vd hover riêng) → thêm `:not(.ten-card)` vào rule (như `.qa-card`).
 - Component KHÔNG phải card thì đừng đặt tên chứa "card" (vd KPI strip dùng `.stat-strip`).
+- Class Tailwind kiểu `border-[var(--border-card)]` cũng dính rule này → dùng `var(--border)` cho phần tử không phải card.
 
 ### Trạng thái — tối đa 3 màu
 
@@ -249,7 +203,7 @@ const { data: fabricData, loading: fabricLoading, refresh: loadFabric } = useApi
     <div className="billing-stat-card">
         <div className="billing-stat-header">
             <span className="billing-stat-label">Total Dataflows</span>
-            <Workflow size={16} style={{ color: '#a78bfa' }} />
+            <Workflow size={16} style={{ color: 'var(--icon-purple)' }} />
         </div>
         <span className="billing-stat-value">272</span>
         <span className="billing-stat-sub">Total in environment</span>  {/* optional */}
@@ -259,7 +213,7 @@ const { data: fabricData, loading: fabricLoading, refresh: loadFabric } = useApi
 
 - Label trên (uppercase, nhỏ, muted) · icon Lucide 16px góc phải, tô màu theo ý nghĩa · số lớn bên dưới · sub-text tuỳ chọn.
 - KHÔNG tự chế card riêng bằng Tailwind (thanh màu trên đầu, blob glow…) — Automate Flow đã chuyển về pattern này 2026-10-20.
-- Colors icon: Purple `#8b5cf6`, Green `#10b981`, Blue `#3b82f6`, Amber `#f59e0b`
+- Colors icon: `--icon-purple`, `--success`, `--icon-blue`, `--warning`
 - Ngoại lệ duy nhất: **Dashboard** dùng KPI Strip (bên dưới).
 
 ### KPI Strip (Dashboard)
@@ -284,14 +238,14 @@ Thay cho 4 stat card rời khi card to mà ít nội dung: 4 chỉ số trong **
 
 ## Tab Bar
 
-- Active tab: violet border-bottom + background highlight
+- Active tab: viền + nền mờ cyan accent
 - Right actions area: `[< 1/5 >]` `[🔍 Filter]` `[↻]`
 - Pagination compact: chỉ icon chevron + page/total
 
 ## Data Table
 
-- Semi-transparent rows on dark background
-- Hover: subtle violet glow `rgba(167,139,250,0.05)`
+- Header nền `--component-bg`, chữ `--text-muted`
+- Hover: nền `--fill-subtle` + vạch cyan bên trái
 - Status badges: colored pills (green success, amber warning, red error)
 - Date format: `vi-VN` locale
 - No row borders — clean separator via alternating opacity
@@ -300,13 +254,13 @@ Thay cho 4 stat card rời khi card to mà ít nội dung: 4 chỉ số trong **
 
 - 3-column grid
 - Each card: Icon + Title + Description + External link arrow
-- Glassmorphism border + hover glow
+- Viền `--border-card`, hover theo card chung
 
 ---
 
 ## CSS Tokens Reference
 
-> Màu nền/chữ/viền/bóng: xem **Surface Style** ở đầu file (nguồn đúng duy nhất).
+> Màu nền/chữ/viền/bóng: xem **Theme** ở đầu file (nguồn đúng duy nhất).
 
 | Token | Value |
 |-------|-------|
@@ -326,7 +280,7 @@ Thay cho 4 stat card rời khi card to mà ít nội dung: 4 chỉ số trong **
 | `.billing-stat-label` | Stat card label — `0.65rem` muted |
 | `.billing-stat-value` | Stat card value — `1.1rem` bold |
 | `.billing-stat-sub` | Stat card sub-value — `0.78rem` accent |
-| `.billing-section` | Content section wrapper (glassmorphism) |
+| `.billing-section` | Content section wrapper (nền `--bg-card`) |
 | `.billing-section-header` | Section title + actions row |
 | `.billing-charts-row` | 2-col chart layout (2fr 1fr, responsive) |
 | `.billing-table-wrapper` | Table scroll wrapper |
@@ -392,18 +346,18 @@ Click bất kỳ row nào → slide-in panel từ phải, hiển thị full meta
 
 ```
 Admin dashboard page called '[PAGE_NAME]' for [PURPOSE].
-Dark theme with glassmorphism panels (#09090b background, frosted glass cards with blur).
+Light theme: #dde1e7 page background, solid white cards with a thin neutral border and soft shadow.
 
 Layout:
 - Top: [N] stat cards in horizontal row — [Card1] ([color] icon), [Card2]...
   Each card: label on top, large number below, colored icon badge top-right.
 - Tab bar with [N] tabs — [Tab1], [Tab2], ..., Portals.
-  Active tab violet highlight. Right side: compact < 1/5 > pagination, search input, refresh button.
-- Data table: semi-transparent rows, hover glow, 50 rows scrollable.
+  Active tab dark cyan highlight. Right side: compact < 1/5 > pagination, search input, refresh button.
+- Data table: solid rows, subtle hover fill, 50 rows scrollable.
   Status badges as colored pills (green/amber/red).
 - Portals tab: [N] link cards in grid with icon, title, description, external arrow.
 
-Tokens: Inter 13px, violet #a78bfa, border rgba(255,255,255,0.08),
-radius 12px cards / 8px buttons, hover glow violet 0.15 opacity.
+Tokens: Inter 13px, accent #0b677f, border rgba(31,35,40,0.2),
+radius 12px cards / 8px buttons.
 No device frames. Desktop layout. No sidebar.
 ```

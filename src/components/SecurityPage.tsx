@@ -10,19 +10,19 @@ import { graphConfig } from '@/config/authConfig';
 import { useApiData } from '@/hooks/useApiData';
 
 const severityColors: Record<string, { color: string; bg: string }> = {
-    high: { color: '#ef4444', bg: 'rgba(239, 68, 68, 0.1)' },
-    medium: { color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.1)' },
-    low: { color: '#10b981', bg: 'rgba(16, 185, 129, 0.1)' },
-    informational: { color: '#60a5fa', bg: 'rgba(96, 165, 250, 0.1)' },
-    unknown: { color: '#71717a', bg: 'rgba(113, 113, 122, 0.1)' },
+    high: { color: 'var(--danger-text)', bg: 'color-mix(in srgb, var(--danger) 10%, transparent)' },
+    medium: { color: 'var(--warning-text)', bg: 'color-mix(in srgb, var(--warning) 10%, transparent)' },
+    low: { color: 'var(--success-text)', bg: 'color-mix(in srgb, var(--success) 10%, transparent)' },
+    informational: { color: 'var(--icon-blue-text)', bg: 'color-mix(in srgb, var(--icon-blue) 10%, transparent)' },
+    unknown: { color: 'var(--text-muted)', bg: 'color-mix(in srgb, var(--text-muted) 10%, transparent)' },
 };
 
 const riskColors: Record<string, { color: string; bg: string }> = {
-    high: { color: '#ef4444', bg: 'rgba(239, 68, 68, 0.1)' },
-    medium: { color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.1)' },
-    low: { color: '#10b981', bg: 'rgba(16, 185, 129, 0.1)' },
-    none: { color: '#71717a', bg: 'rgba(113, 113, 122, 0.1)' },
-    hidden: { color: '#71717a', bg: 'rgba(113, 113, 122, 0.1)' },
+    high: { color: 'var(--danger-text)', bg: 'color-mix(in srgb, var(--danger) 10%, transparent)' },
+    medium: { color: 'var(--warning-text)', bg: 'color-mix(in srgb, var(--warning) 10%, transparent)' },
+    low: { color: 'var(--success-text)', bg: 'color-mix(in srgb, var(--success) 10%, transparent)' },
+    none: { color: 'var(--text-muted)', bg: 'color-mix(in srgb, var(--text-muted) 10%, transparent)' },
+    hidden: { color: 'var(--text-muted)', bg: 'color-mix(in srgb, var(--text-muted) 10%, transparent)' },
 };
 
 export const SecurityPage: React.FC = () => {
@@ -49,7 +49,7 @@ export const SecurityPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Risky Users</span>
-                        <div className="billing-stat-icon" style={{ color: '#f59e0b', background: 'rgba(245, 158, 11, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--warning)', background: 'color-mix(in srgb, var(--warning) 10%, transparent)' }}>
                             <Users size={20} />
                         </div>
                     </div>
@@ -58,7 +58,7 @@ export const SecurityPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">High Risk</span>
-                        <div className="billing-stat-icon" style={{ color: highRiskCount > 0 ? '#ef4444' : '#10b981', background: highRiskCount > 0 ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: highRiskCount > 0 ? 'var(--danger)' : 'var(--success)', background: highRiskCount > 0 ? 'color-mix(in srgb, var(--danger) 10%, transparent)' : 'color-mix(in srgb, var(--success) 10%, transparent)' }}>
                             <AlertTriangle size={20} />
                         </div>
                     </div>
@@ -67,7 +67,7 @@ export const SecurityPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Security Alerts</span>
-                        <div className="billing-stat-icon" style={{ color: '#a78bfa', background: 'rgba(167, 139, 250, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--icon-purple)', background: 'color-mix(in srgb, var(--icon-purple) 10%, transparent)' }}>
                             <Shield size={20} />
                         </div>
                     </div>
@@ -76,7 +76,7 @@ export const SecurityPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">High Severity</span>
-                        <div className="billing-stat-icon" style={{ color: highAlerts > 0 ? '#ef4444' : '#10b981', background: highAlerts > 0 ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: highAlerts > 0 ? 'var(--danger)' : 'var(--success)', background: highAlerts > 0 ? 'color-mix(in srgb, var(--danger) 10%, transparent)' : 'color-mix(in srgb, var(--success) 10%, transparent)' }}>
                             <XCircle size={20} />
                         </div>
                     </div>
@@ -147,7 +147,7 @@ export const SecurityPage: React.FC = () => {
                 <div className="billing-section">
                     <h3>Risky Users</h3>
                     <div className="billing-loading" style={{ padding: '2rem' }}>
-                        <CheckCircle size={28} color="#10b981" />
+                        <CheckCircle size={28} color="var(--success)" />
                         <p>Không có user nào có risk — hệ thống an toàn ✅</p>
                     </div>
                 </div>

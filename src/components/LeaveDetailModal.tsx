@@ -83,9 +83,9 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                         {/* Panel trái - Thời gian & Loại hình */}
                         <div className="modal-panel modal-panel-left">
                             <div className="form-group">
-                                <label className="block text-xs font-medium text-zinc-500 mb-1">Loại đăng ký</label>
+                                <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Loại đăng ký</label>
                                 <select
-                                    className="w-full bg-zinc-800/50 border border-zinc-700/50 rounded-lg p-2 text-sm text-white focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all"
+                                    className="w-full bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all"
                                     value={editData.type}
                                     title="Loại đăng ký"
                                     onChange={e => setEditData({ ...editData, type: Number(e.target.value) })}
@@ -101,20 +101,20 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
 
                             <div className="form-row">
                                 <div className="form-group">
-                                    <label className="block text-xs font-medium text-zinc-500 mb-1">Từ ngày</label>
+                                    <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Từ ngày</label>
                                     <input
                                         type="datetime-local"
-                                        className="w-full bg-zinc-800/50 border border-zinc-700/50 rounded-lg p-2 text-sm text-white focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all"
+                                        className="w-full bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all"
                                         value={editData.startDate}
                                         title="Từ ngày"
                                         onChange={e => setEditData({ ...editData, startDate: e.target.value })}
                                     />
                                 </div>
                                 <div className="form-group">
-                                    <label className="block text-xs font-medium text-zinc-500 mb-1">Đến ngày</label>
+                                    <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Đến ngày</label>
                                     <input
                                         type="datetime-local"
-                                        className="w-full bg-zinc-800/50 border border-zinc-700/50 rounded-lg p-2 text-sm text-white focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all"
+                                        className="w-full bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all"
                                         value={editData.endDate}
                                         title="Đến ngày"
                                         onChange={e => setEditData({ ...editData, endDate: e.target.value })}
@@ -123,11 +123,11 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                             </div>
 
                             <div className="form-group">
-                                <label className="block text-xs font-medium text-zinc-500 mb-1">Số ngày nghỉ phép</label>
+                                <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Số ngày nghỉ phép</label>
                                 <input
                                     type="number"
                                     step="0.5"
-                                    className="w-full bg-zinc-800/30 border border-zinc-700/30 rounded-lg p-2 text-sm text-zinc-400 focus:outline-none cursor-not-allowed"
+                                    className="w-full bg-[var(--fill-subtle)] border border-[var(--border)] rounded-lg p-2 text-sm text-[var(--text-muted)] focus:outline-none cursor-not-allowed"
                                     value={editData.soNgay}
                                     title="Số ngày (tự động tính từ hệ thống)"
                                     readOnly
@@ -136,10 +136,10 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
 
                             {editData.type !== RegistrationType.NghiPhep && (
                                 <div className="form-group">
-                                    <label className="block text-xs font-medium text-zinc-500 mb-1">Hình thức</label>
+                                    <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Hình thức</label>
                                     <input
                                         type="text"
-                                        className="w-full bg-zinc-800/50 border border-zinc-700/50 rounded-lg p-2 text-sm text-white focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all"
+                                        className="w-full bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all"
                                         value={editData.hinhThuc}
                                         placeholder="Nhập hình thức..."
                                         onChange={e => setEditData({ ...editData, hinhThuc: e.target.value })}
@@ -151,10 +151,10 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                         {/* Panel phải - Phê duyệt & Ghi chú */}
                         <div className="modal-panel">
                             <div className="form-group">
-                                <label className="block text-xs font-medium text-zinc-500 mb-1">Quản lý trực tiếp</label>
+                                <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Quản lý trực tiếp</label>
                                 <input
                                     type="text"
-                                    className="w-full bg-zinc-800/30 border border-zinc-700/30 rounded-lg p-2 text-sm text-zinc-400 focus:outline-none cursor-not-allowed"
+                                    className="w-full bg-[var(--fill-subtle)] border border-[var(--border)] rounded-lg p-2 text-sm text-[var(--text-muted)] focus:outline-none cursor-not-allowed"
                                     value={editData.quanLyTructiep}
                                     readOnly
                                     title="Quản lý trực tiếp (Chỉ đọc)"
@@ -168,9 +168,9 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                             />
 
                             <div className="form-group">
-                                <label className="block text-xs font-medium text-zinc-500 mb-1">Cấp trên duyệt</label>
+                                <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Cấp trên duyệt</label>
                                 <select
-                                    className="w-full bg-zinc-800/50 border border-zinc-700/50 rounded-lg p-2 text-sm text-white focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all"
+                                    className="w-full bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all"
                                     value={editData.capTrenDuyet}
                                     title="Cấp trên duyệt"
                                     onChange={e => setEditData({ ...editData, capTrenDuyet: Number(e.target.value) })}
@@ -182,9 +182,9 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                             </div>
 
                             <div className="form-group flex-1 flex flex-col">
-                                <label className="block text-xs font-medium text-zinc-500 mb-1">Lý do / Diễn giải</label>
+                                <label className="block text-xs font-medium text-[var(--text-muted)] mb-1">Lý do / Diễn giải</label>
                                 <textarea
-                                    className="w-full flex-1 bg-zinc-800/50 border border-zinc-700/50 rounded-lg p-2 text-sm text-white focus:ring-2 focus:ring-indigo-500/50 outline-none transition-all resize-none"
+                                    className="w-full flex-1 bg-[var(--bg-input)] border border-[var(--border-control)] rounded-lg p-2 text-sm text-[var(--text-primary)] focus:ring-2 focus:ring-[var(--border-accent)] outline-none transition-all resize-none"
                                     value={editData.reason}
                                     title="Lý do"
                                     onChange={e => setEditData({ ...editData, reason: e.target.value })}
@@ -194,15 +194,15 @@ export const LeaveDetailModal: React.FC<LeaveDetailModalProps> = ({ registration
                     </div>
                 </div>
 
-                <div className="modal-footer flex justify-center items-center bg-zinc-900/50 p-6 rounded-b-2xl border-t border-zinc-800">
+                <div className="modal-footer flex justify-center items-center bg-[var(--fill-subtle)] p-6 rounded-b-2xl border-t border-[var(--border)]">
                     <button
-                        className="btn btn-primary w-full sm:w-64 flex items-center justify-center gap-3 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-xl transition-all font-bold shadow-lg shadow-indigo-500/20"
+                        className="btn btn-primary w-full sm:w-64 flex items-center justify-center gap-3 bg-[var(--accent-primary)] hover:bg-[var(--accent-secondary)] text-[var(--on-accent)] px-8 py-3 rounded-xl transition-all font-bold"
                         onClick={handleSave}
                         disabled={processing}
                     >
                         {processing ? (
                             <>
-                                <div className="w-5 h-5 border-2 border-white/30 border-t-white rounded-full animate-spin"></div>
+                                <div className="w-5 h-5 border-2 border-[var(--on-accent)]/30 border-t-[var(--on-accent)] rounded-full animate-spin"></div>
                                 Đang lưu...
                             </>
                         ) : (

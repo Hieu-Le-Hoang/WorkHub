@@ -64,35 +64,35 @@ export const FabricPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Workspaces</span>
-                        <Factory size={16} style={{ color: '#a78bfa' }} />
+                        <Factory size={16} style={{ color: 'var(--icon-purple)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loaded ? '...' : workspaces.length}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Reports</span>
-                        <BarChart3 size={16} style={{ color: '#60a5fa' }} />
+                        <BarChart3 size={16} style={{ color: 'var(--icon-blue)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loaded ? '...' : reportCount}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Dataflows</span>
-                        <Layers size={16} style={{ color: '#10b981' }} />
+                        <Layers size={16} style={{ color: 'var(--success)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loaded ? '...' : dataflowCount}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Pipelines</span>
-                        <GitBranch size={16} style={{ color: '#f59e0b' }} />
+                        <GitBranch size={16} style={{ color: 'var(--warning)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loaded ? '...' : pipelineCount}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Lakehouses</span>
-                        <Database size={16} style={{ color: '#06b6d4' }} />
+                        <Database size={16} style={{ color: 'var(--accent-primary)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loaded ? '...' : lakehouseCount}</span>
                 </div>
@@ -155,17 +155,17 @@ export const FabricPage: React.FC = () => {
                                                         <td className="billing-table-name">{item.name}</td>
                                                         <td>
                                                             <span className="status-badge" style={{
-                                                                color: item.type === 'Dataset' ? '#60a5fa' : '#a78bfa',
-                                                                background: item.type === 'Dataset' ? 'rgba(96,165,250,0.08)' : 'rgba(167,139,250,0.08)',
-                                                                border: `1px solid ${item.type === 'Dataset' ? 'rgba(96,165,250,0.4)' : 'rgba(167,139,250,0.4)'}`,
-                                                                boxShadow: item.type === 'Dataset' ? '0 0 8px rgba(96,165,250,0.2)' : '0 0 8px rgba(167,139,250,0.2)',
+                                                                color: item.type === 'Dataset' ? 'var(--icon-blue-text)' : 'var(--icon-purple-text)',
+                                                                background: item.type === 'Dataset' ? 'color-mix(in srgb, var(--icon-blue) 8%, transparent)' : 'color-mix(in srgb, var(--icon-purple) 8%, transparent)',
+                                                                border: `1px solid ${item.type === 'Dataset' ? 'color-mix(in srgb, var(--icon-blue) 40%, transparent)' : 'color-mix(in srgb, var(--icon-purple) 40%, transparent)'}`,
+                                                                boxShadow: item.type === 'Dataset' ? '0 0 8px color-mix(in srgb, var(--icon-blue) calc(var(--glow) * 0.2), transparent)' : '0 0 8px color-mix(in srgb, var(--icon-purple) calc(var(--glow) * 0.2), transparent)',
                                                             }}>
                                                                 {item.type === 'Dataset' ? <Database size={12} /> : <Layers size={12} />}
                                                                 {item.type}
                                                             </span>
                                                         </td>
                                                         <td className="billing-table-type">{item.configuredBy || '—'}</td>
-                                                        <td>{item.isRefreshable ? <CheckCircle size={14} style={{ color: '#10b981' }} /> : <XCircle size={14} style={{ color: '#71717a' }} />}</td>
+                                                        <td>{item.isRefreshable ? <CheckCircle size={14} style={{ color: 'var(--success)' }} /> : <XCircle size={14} style={{ color: 'var(--text-muted)' }} />}</td>
                                                     </tr>
                                                 ))}
                                             </tbody>
@@ -201,10 +201,10 @@ export const FabricPage: React.FC = () => {
                                     <div className="detail-meta-item"><div className="meta-label">ID</div><div className="meta-value" style={{ fontSize: '0.72rem', wordBreak: 'break-all' }}>{selectedItem.id}</div></div>
                                     <div className="detail-meta-item"><div className="meta-label">Type</div><div className="meta-value">
                                         <span className="status-badge" style={{
-                                            color: selectedItem.type === 'Dataset' ? '#60a5fa' : '#a78bfa',
-                                            background: selectedItem.type === 'Dataset' ? 'rgba(96,165,250,0.08)' : 'rgba(167,139,250,0.08)',
-                                            border: `1px solid ${selectedItem.type === 'Dataset' ? 'rgba(96,165,250,0.4)' : 'rgba(167,139,250,0.4)'}`,
-                                            boxShadow: selectedItem.type === 'Dataset' ? '0 0 8px rgba(96,165,250,0.2)' : '0 0 8px rgba(167,139,250,0.2)',
+                                            color: selectedItem.type === 'Dataset' ? 'var(--icon-blue-text)' : 'var(--icon-purple-text)',
+                                            background: selectedItem.type === 'Dataset' ? 'color-mix(in srgb, var(--icon-blue) 8%, transparent)' : 'color-mix(in srgb, var(--icon-purple) 8%, transparent)',
+                                            border: `1px solid ${selectedItem.type === 'Dataset' ? 'color-mix(in srgb, var(--icon-blue) 40%, transparent)' : 'color-mix(in srgb, var(--icon-purple) 40%, transparent)'}`,
+                                            boxShadow: selectedItem.type === 'Dataset' ? '0 0 8px color-mix(in srgb, var(--icon-blue) calc(var(--glow) * 0.2), transparent)' : '0 0 8px color-mix(in srgb, var(--icon-purple) calc(var(--glow) * 0.2), transparent)',
                                         }}>
                                             {selectedItem.type === 'Dataset' ? <Database size={12} /> : <Layers size={12} />}
                                             {selectedItem.type}
@@ -214,8 +214,8 @@ export const FabricPage: React.FC = () => {
                                     <div className="detail-meta-item"><div className="meta-label">Configured By</div><div className="meta-value">{selectedItem.configuredBy || '—'}</div></div>
                                     <div className="detail-meta-item"><div className="meta-label">Refreshable</div><div className="meta-value">
                                         {selectedItem.isRefreshable
-                                            ? <span className="status-badge" style={{ color: '#10b981', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.45)', boxShadow: '0 0 8px rgba(16,185,129,0.25)' }}><CheckCircle size={12} /> Yes</span>
-                                            : <span className="status-badge" style={{ color: '#71717a', background: 'rgba(113,113,122,0.08)', border: '1px solid rgba(113,113,122,0.3)' }}><XCircle size={12} /> No</span>
+                                            ? <span className="status-badge" style={{ color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--success) 45%, transparent)', boxShadow: '0 0 8px color-mix(in srgb, var(--success) calc(var(--glow) * 0.25), transparent)' }}><CheckCircle size={12} /> Yes</span>
+                                            : <span className="status-badge" style={{ color: 'var(--text-muted)', background: 'color-mix(in srgb, var(--text-muted) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--text-muted) 30%, transparent)' }}><XCircle size={12} /> No</span>
                                         }
                                     </div></div>
                                 </div>

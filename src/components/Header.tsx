@@ -1,5 +1,7 @@
 import React from 'react';
+import { Moon, Sun } from 'lucide-react';
 import { NotificationPanel } from '@/components/NotificationPanel';
+import { useTheme } from '@/hooks/useTheme';
 
 interface HeaderProps {
     year: number;
@@ -21,6 +23,7 @@ export const Header: React.FC<HeaderProps> = ({
     title,
     showDateNav
 }) => {
+    const theme = useTheme();
 
     const handlePrevMonth = () => {
         if (month === 0) {
@@ -65,6 +68,19 @@ export const Header: React.FC<HeaderProps> = ({
                     )}
 
                     <NotificationPanel />
+
+                    {/* Click do public/theme.js xử lý qua class .theme-toggle */}
+                    <button
+                        type="button"
+                        className="notif-bell-btn theme-toggle"
+                        aria-label={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                        title={theme === 'dark' ? 'Chuyển sang giao diện sáng' : 'Chuyển sang giao diện tối'}
+                        data-to-dark="Chuyển sang giao diện tối"
+                        data-to-light="Chuyển sang giao diện sáng"
+                    >
+                        <Sun size={18} className="ico-sun" />
+                        <Moon size={18} className="ico-moon" />
+                    </button>
                 </div>
             </div>
         </header>

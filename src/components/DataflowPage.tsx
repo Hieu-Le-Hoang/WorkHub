@@ -273,7 +273,7 @@ export const DataflowPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Total Dataflows</span>
-                        <Workflow size={16} style={{ color: '#a78bfa' }} />
+                        <Workflow size={16} style={{ color: 'var(--icon-purple)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && !loaded ? '...' : isPA ? paTotal : fabricDataflows.length}</span>
                 </div>
@@ -281,7 +281,7 @@ export const DataflowPage: React.FC = () => {
                     <div className="billing-stat-card">
                         <div className="billing-stat-header">
                             <span className="billing-stat-label">Owners</span>
-                            <Workflow size={16} style={{ color: '#60a5fa' }} />
+                            <Workflow size={16} style={{ color: 'var(--icon-blue)' }} />
                         </div>
                         <span className="billing-stat-value">{paLoading && !paLoaded ? '...' : paOwnerCount}</span>
                     </div>
@@ -290,7 +290,7 @@ export const DataflowPage: React.FC = () => {
                     <div className="billing-stat-card">
                         <div className="billing-stat-header">
                             <span className="billing-stat-label">Scheduled</span>
-                            <CalendarClock size={16} style={{ color: '#f59e0b' }} />
+                            <CalendarClock size={16} style={{ color: 'var(--warning)' }} />
                         </div>
                         <span className="billing-stat-value">{paLoading && !paLoaded ? '...' : paScheduledCount}</span>
                     </div>
@@ -298,7 +298,7 @@ export const DataflowPage: React.FC = () => {
                     <div className="billing-stat-card">
                         <div className="billing-stat-header">
                             <span className="billing-stat-label">Workspaces</span>
-                            <Factory size={16} style={{ color: '#60a5fa' }} />
+                            <Factory size={16} style={{ color: 'var(--icon-blue)' }} />
                         </div>
                         <span className="billing-stat-value">{fabricLoading && !fabricLoaded ? '...' : fabricWorkspaces.length}</span>
                     </div>
@@ -399,9 +399,9 @@ export const DataflowPage: React.FC = () => {
                                                                             fontSize: '0.65rem',
                                                                             padding: '1px 6px',
                                                                             borderRadius: '4px',
-                                                                            background: 'rgba(167,139,250,0.1)',
-                                                                            color: '#a78bfa',
-                                                                            border: '1px solid rgba(167,139,250,0.15)',
+                                                                            background: 'color-mix(in srgb, var(--icon-purple) 10%, transparent)',
+                                                                            color: 'var(--icon-purple-text)',
+                                                                            border: '1px solid color-mix(in srgb, var(--icon-purple) 15%, transparent)',
                                                                             whiteSpace: 'nowrap',
                                                                         }}>{e}</span>
                                                                     ))}
@@ -419,7 +419,7 @@ export const DataflowPage: React.FC = () => {
                                                         <td className="billing-table-type">{df.lastRefreshTime ? formatDateTime(df.lastRefreshTime) : '—'}</td>
                                                         <td>
                                                             {df.hasSchedule ? (
-                                                                <span className="status-badge" style={{ color: '#f59e0b', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.45)', boxShadow: '0 0 8px rgba(245,158,11,0.25)' }}>
+                                                                <span className="status-badge" style={{ color: 'var(--warning-text)', background: 'color-mix(in srgb, var(--warning) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--warning) 45%, transparent)', boxShadow: '0 0 8px color-mix(in srgb, var(--warning) calc(var(--glow) * 0.25), transparent)' }}>
                                                                     <CalendarClock size={12} /> Yes
                                                                 </span>
                                                             ) : (
@@ -447,7 +447,7 @@ export const DataflowPage: React.FC = () => {
                                                                     opacity: deletingId === df.id ? 0.3 : 0.5,
                                                                     transition: 'all 0.15s',
                                                                 }}
-                                                                onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = '#ef4444'; }}
+                                                                onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--danger)'; }}
                                                                 onMouseLeave={e => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.color = 'var(--text-secondary)'; }}
                                                             >
                                                                 {deletingId === df.id ? <RefreshCw size={13} className="spin" /> : <Trash2 size={13} />}
@@ -491,7 +491,7 @@ export const DataflowPage: React.FC = () => {
                                                     <tr key={df.id} className="clickable-row" onClick={() => openFabricDetail(df)}>
                                                         <td className="billing-table-name">{df.name}</td>
                                                         <td className="billing-table-type">{df.configuredBy || '—'}</td>
-                                                        <td>{df.isRefreshable ? <CheckCircle size={14} style={{ color: '#10b981' }} /> : <XCircle size={14} style={{ color: '#71717a' }} />}</td>
+                                                        <td>{df.isRefreshable ? <CheckCircle size={14} style={{ color: 'var(--success)' }} /> : <XCircle size={14} style={{ color: 'var(--text-muted)' }} />}</td>
                                                         <td style={{ display: 'flex', gap: 4, alignItems: 'center' }}>
                                                             <button
                                                                 className="billing-refresh-btn"
@@ -511,7 +511,7 @@ export const DataflowPage: React.FC = () => {
                                                                     opacity: deletingId === df.id ? 0.3 : 0.5,
                                                                     transition: 'all 0.15s',
                                                                 }}
-                                                                onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = '#ef4444'; }}
+                                                                onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--danger)'; }}
                                                                 onMouseLeave={e => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.color = 'var(--text-secondary)'; }}
                                                             >
                                                                 {deletingId === df.id ? <RefreshCw size={13} className="spin" /> : <Trash2 size={13} />}
@@ -646,7 +646,7 @@ export const DataflowPage: React.FC = () => {
                                     <a href={`https://app.fabric.microsoft.com/groups/${selectedFabric.workspaceId}/dataflows/${selectedFabric.id}`}
                                         target="_blank" rel="noopener noreferrer"
                                         title="Mở trong Fabric"
-                                        style={{ color: '#a78bfa', lineHeight: 0 }}
+                                        style={{ color: 'var(--icon-purple)', lineHeight: 0 }}
                                     >
                                         <ExternalLink size={14} />
                                     </a>
@@ -736,8 +736,8 @@ export const DataflowPage: React.FC = () => {
                                     <div className="detail-meta-grid">
                                         <div className="detail-meta-item"><div className="meta-label">Enabled</div><div className="meta-value">
                                             {fabricSchedule.enabled
-                                                ? <span className="status-badge" style={{ color: '#10b981', background: 'rgba(16,185,129,0.08)', border: '1px solid rgba(16,185,129,0.45)', boxShadow: '0 0 8px rgba(16,185,129,0.25)' }}><CheckCircle size={12} /> Yes</span>
-                                                : <span className="status-badge" style={{ color: '#71717a', background: 'rgba(113,113,122,0.08)', border: '1px solid rgba(113,113,122,0.3)' }}><XCircle size={12} /> No</span>
+                                                ? <span className="status-badge" style={{ color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--success) 45%, transparent)', boxShadow: '0 0 8px color-mix(in srgb, var(--success) calc(var(--glow) * 0.25), transparent)' }}><CheckCircle size={12} /> Yes</span>
+                                                : <span className="status-badge" style={{ color: 'var(--text-muted)', background: 'color-mix(in srgb, var(--text-muted) 8%, transparent)', border: '1px solid color-mix(in srgb, var(--text-muted) 30%, transparent)' }}><XCircle size={12} /> No</span>
                                             }
                                         </div></div>
                                         <div className="detail-meta-item"><div className="meta-label">Timezone</div><div className="meta-value" style={{ fontSize: '0.72rem' }}>{fabricSchedule.localTimeZoneId || '—'}</div></div>
@@ -795,10 +795,10 @@ export const DataflowPage: React.FC = () => {
                                                         <tr key={run.id} title={run.errorMessage || ''}>
                                                             <td>
                                                                 <span className="status-badge" style={{
-                                                                    color: isOk ? '#10b981' : isFail ? '#ef4444' : '#f59e0b',
-                                                                    background: isOk ? 'rgba(16,185,129,0.08)' : isFail ? 'rgba(239,68,68,0.08)' : 'rgba(245,158,11,0.08)',
-                                                                    border: `1px solid ${isOk ? 'rgba(16,185,129,0.45)' : isFail ? 'rgba(239,68,68,0.45)' : 'rgba(245,158,11,0.45)'}`,
-                                                                    boxShadow: isOk ? '0 0 8px rgba(16,185,129,0.25)' : isFail ? '0 0 8px rgba(239,68,68,0.25)' : '0 0 8px rgba(245,158,11,0.25)',
+                                                                    color: isOk ? 'var(--success-text)' : isFail ? 'var(--danger-text)' : 'var(--warning-text)',
+                                                                    background: isOk ? 'color-mix(in srgb, var(--success) 8%, transparent)' : isFail ? 'color-mix(in srgb, var(--danger) 8%, transparent)' : 'color-mix(in srgb, var(--warning) 8%, transparent)',
+                                                                    border: `1px solid ${isOk ? 'color-mix(in srgb, var(--success) 45%, transparent)' : isFail ? 'color-mix(in srgb, var(--danger) 45%, transparent)' : 'color-mix(in srgb, var(--warning) 45%, transparent)'}`,
+                                                                    boxShadow: isOk ? '0 0 8px color-mix(in srgb, var(--success) calc(var(--glow) * 0.25), transparent)' : isFail ? '0 0 8px color-mix(in srgb, var(--danger) calc(var(--glow) * 0.25), transparent)' : '0 0 8px color-mix(in srgb, var(--warning) calc(var(--glow) * 0.25), transparent)',
                                                                 }}>
                                                                     {isOk ? <CheckCircle size={11} /> : isFail ? <XCircle size={11} /> : <Clock size={11} />}
                                                                     {run.status}
@@ -835,10 +835,10 @@ export const DataflowPage: React.FC = () => {
                                                         <td className="billing-table-type">{t.refreshType}</td>
                                                         <td>
                                                             <span className="status-badge" style={{
-                                                                color: t.status === 'Success' ? '#10b981' : t.status === 'Failed' ? '#ef4444' : '#f59e0b',
-                                                                background: t.status === 'Success' ? 'rgba(16,185,129,0.08)' : t.status === 'Failed' ? 'rgba(239,68,68,0.08)' : 'rgba(245,158,11,0.08)',
-                                                                border: `1px solid ${t.status === 'Success' ? 'rgba(16,185,129,0.45)' : t.status === 'Failed' ? 'rgba(239,68,68,0.45)' : 'rgba(245,158,11,0.45)'}`,
-                                                                boxShadow: t.status === 'Success' ? '0 0 8px rgba(16,185,129,0.25)' : t.status === 'Failed' ? '0 0 8px rgba(239,68,68,0.25)' : '0 0 8px rgba(245,158,11,0.25)',
+                                                                color: t.status === 'Success' ? 'var(--success-text)' : t.status === 'Failed' ? 'var(--danger-text)' : 'var(--warning-text)',
+                                                                background: t.status === 'Success' ? 'color-mix(in srgb, var(--success) 8%, transparent)' : t.status === 'Failed' ? 'color-mix(in srgb, var(--danger) 8%, transparent)' : 'color-mix(in srgb, var(--warning) 8%, transparent)',
+                                                                border: `1px solid ${t.status === 'Success' ? 'color-mix(in srgb, var(--success) 45%, transparent)' : t.status === 'Failed' ? 'color-mix(in srgb, var(--danger) 45%, transparent)' : 'color-mix(in srgb, var(--warning) 45%, transparent)'}`,
+                                                                boxShadow: t.status === 'Success' ? '0 0 8px color-mix(in srgb, var(--success) calc(var(--glow) * 0.25), transparent)' : t.status === 'Failed' ? '0 0 8px color-mix(in srgb, var(--danger) calc(var(--glow) * 0.25), transparent)' : '0 0 8px color-mix(in srgb, var(--warning) calc(var(--glow) * 0.25), transparent)',
                                                             }}>
                                                                 {t.status === 'Success' ? <CheckCircle size={12} /> : <XCircle size={12} />}
                                                                 {t.status}

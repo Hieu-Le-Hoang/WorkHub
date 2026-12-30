@@ -41,7 +41,7 @@ WorkHub/
 ├── src/              ← Mã nguồn React + TypeScript
 │   ├── components/   ← React UI components
 │   ├── services/     ← Tích hợp Azure & Dataverse APIs
-│   └── hooks/        ← custom hooks (useApiData, usePagination)
+│   └── hooks/        ← custom hooks (useApiData, usePagination, useTheme)
 └── index.md          ← Clickable Navigation Map (OKF)
 ```
 
@@ -95,7 +95,7 @@ flowchart TD
 - **Dùng `useApiData` thay vì useState + useEffect**: Tích hợp cache TTL 10 phút, tránh re-fetch dư thừa khi người dùng switch tab, giúp đồng nhất cơ chế xử lý lỗi.
 - **Thêm `usePagination` hook riêng**: Tách biệt client-side pagination (< 200 items) khỏi Pattern B (server-side cursor) giúp tái sử dụng code tốt hơn.
 - **Giữ `index.css` nguyên khối khi phát triển**: Hạn chế split CSS trong lúc đang code dồn dập nhằm giảm rủi ro break layout. Đã tạo sẵn slot `styles/features/` để chuyển đổi sau milestone stable.
-- **Không dùng Tailwind cho layout chính**: Hệ thống layout và glassmorphism sử dụng thuần CSS custom properties để xử lý dark theme linh hoạt.
+- **Không dùng Tailwind cho layout chính**: Hệ thống layout và theme light/dark sử dụng thuần CSS custom properties.
 - **Pattern B (Cursor Pagination) cho LogsPage**: Audit logs có thể vượt quá 100k bản ghi, cursor pagination là phương án duy nhất khả thi để đảm bảo hiệu năng.
 - **Recharts cho Charts**: Sử dụng Recharts do tính năng React-native tốt, ít boilerplate, đáp ứng đầy đủ yêu cầu của dashboard chi phí.
 - **Dùng `rem` thay vì `px` cho font**: Tôn trọng cấu hình cỡ chữ của trình duyệt người dùng và chuẩn hóa theo `docs/DESIGN.md`.
@@ -114,7 +114,7 @@ flowchart TD
 ## 5. Specific Context (Dynamic Sections)
 
 ### Tech Stack & Commands
-- **Core Stack**: Vite 5, React 18, TypeScript 5.3 (strict mode), CSS Custom Properties (Dark theme/Glassmorphism), Lucide React, MSAL Browser/React, Recharts, Zustand, React Router DOM 7, xlsx-js-style.
+- **Core Stack**: Vite 5, React 18, TypeScript 5.3 (strict mode), CSS Custom Properties (theme light/dark theo Admin Pattern), Lucide React, MSAL Browser/React, Recharts, Zustand, React Router DOM 7, xlsx-js-style.
 - **Commands**:
   ```bash
   yarn dev            # Vite dev server (port 5173)

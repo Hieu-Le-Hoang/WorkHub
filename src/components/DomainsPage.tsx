@@ -44,7 +44,7 @@ export const DomainsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Total Domains</span>
-                        <div className="billing-stat-icon" style={{ color: '#a78bfa', background: 'rgba(167, 139, 250, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--icon-purple)', background: 'color-mix(in srgb, var(--icon-purple) 10%, transparent)' }}>
                             <Globe size={20} />
                         </div>
                     </div>
@@ -53,7 +53,7 @@ export const DomainsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Verified</span>
-                        <div className="billing-stat-icon" style={{ color: '#10b981', background: 'rgba(16, 185, 129, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 10%, transparent)' }}>
                             <CheckCircle size={20} />
                         </div>
                     </div>
@@ -62,7 +62,7 @@ export const DomainsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Unverified</span>
-                        <div className="billing-stat-icon" style={{ color: (domains.length - verifiedCount) > 0 ? '#ef4444' : '#10b981', background: (domains.length - verifiedCount) > 0 ? 'rgba(239, 68, 68, 0.1)' : 'rgba(16, 185, 129, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: (domains.length - verifiedCount) > 0 ? 'var(--danger)' : 'var(--success)', background: (domains.length - verifiedCount) > 0 ? 'color-mix(in srgb, var(--danger) 10%, transparent)' : 'color-mix(in srgb, var(--success) 10%, transparent)' }}>
                             <XCircle size={20} />
                         </div>
                     </div>
@@ -71,7 +71,7 @@ export const DomainsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Default</span>
-                        <div className="billing-stat-icon" style={{ color: '#f59e0b', background: 'rgba(245, 158, 11, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--warning)', background: 'color-mix(in srgb, var(--warning) 10%, transparent)' }}>
                             <Star size={20} />
                         </div>
                     </div>
@@ -122,19 +122,19 @@ export const DomainsPage: React.FC = () => {
                                         </td>
                                         <td>
                                             <span className="license-status-badge" style={{
-                                                color: domain.authenticationType === 'Federated' ? '#a78bfa' : '#60a5fa',
-                                                background: domain.authenticationType === 'Federated' ? 'rgba(167, 139, 250, 0.1)' : 'rgba(96, 165, 250, 0.1)',
+                                                color: domain.authenticationType === 'Federated' ? 'var(--icon-purple-text)' : 'var(--icon-blue-text)',
+                                                background: domain.authenticationType === 'Federated' ? 'color-mix(in srgb, var(--icon-purple) 10%, transparent)' : 'color-mix(in srgb, var(--icon-blue) 10%, transparent)',
                                             }}>
                                                 <Shield size={10} /> {domain.authenticationType}
                                             </span>
                                         </td>
                                         <td>
                                             {domain.isVerified
-                                                ? <CheckCircle size={16} color="#10b981" />
-                                                : <XCircle size={16} color="#ef4444" />
+                                                ? <CheckCircle size={16} color="var(--success)" />
+                                                : <XCircle size={16} color="var(--danger)" />
                                             }
                                         </td>
-                                        <td>{domain.isDefault ? <Star size={16} color="#f59e0b" /> : '—'}</td>
+                                        <td>{domain.isDefault ? <Star size={16} color="var(--warning)" /> : '—'}</td>
                                         <td className="billing-table-type">
                                             {domain.supportedServices.length > 0
                                                 ? domain.supportedServices.join(', ')

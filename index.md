@@ -29,6 +29,7 @@ Chào mừng anh Hiếu Lê đến với hệ thống tài liệu chuẩn OKF c�
   - 📁 [hooks/](./src/hooks/) - Custom React Hooks
     - 📄 [useApiData.ts](./src/hooks/useApiData.ts) - Hook fetch API tập trung và cache (TTL 10 phút)
     - 📄 [usePagination.ts](./src/hooks/usePagination.ts) - Hook phân trang client-side
+    - 📄 [useTheme.ts](./src/hooks/useTheme.ts) - Hook đọc theme light/dark đang bật
   - 📁 [services/](./src/services/) - Lớp tích hợp dịch vụ (Services Layer)
     - 📁 [azure/](./src/services/azure/) - 19 service files kết nối Power Platform, Graph, Cost, Flow APIs...
     - 📁 [dataverse/](./src/services/dataverse/) - 8 service files kết nối Dataverse API (chấm công, phép, ĐNTT...)

@@ -374,7 +374,7 @@ export const AutomateFlowPage: React.FC = () => {
                                                                                 opacity: deletingId === flow.id ? 0.3 : 0.5,
                                                                                 transition: 'all 0.15s',
                                                                             }}
-                                                                            onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = '#ef4444'; }}
+                                                                            onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--danger)'; }}
                                                                             onMouseLeave={e => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.color = 'var(--text-secondary)'; }}
                                                                         >
                                                                             {deletingId === flow.id ? <RefreshCw size={13} className="spin" /> : <Trash2 size={13} />}

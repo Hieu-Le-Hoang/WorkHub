@@ -132,28 +132,28 @@ export const ConnectionsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Total Connections</span>
-                        <Plug size={16} style={{ color: '#a78bfa' }} />
+                        <Plug size={16} style={{ color: 'var(--icon-purple)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && connections.length === 0 ? '...' : connections.length}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Connected</span>
-                        <CheckCircle size={16} style={{ color: '#10b981' }} />
+                        <CheckCircle size={16} style={{ color: 'var(--success)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && connections.length === 0 ? '...' : connectedCount}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Error / Expired</span>
-                        <XCircle size={16} style={{ color: '#ef4444' }} />
+                        <XCircle size={16} style={{ color: 'var(--danger)' }} />
                     </div>
-                    <span className="billing-stat-value" style={errorCount > 0 ? { color: '#ef4444' } : {}}>{loading && connections.length === 0 ? '...' : errorCount}</span>
+                    <span className="billing-stat-value" style={errorCount > 0 ? { color: 'var(--danger-text)' } : {}}>{loading && connections.length === 0 ? '...' : errorCount}</span>
                 </div>
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Connector Types</span>
-                        <Zap size={16} style={{ color: '#f59e0b' }} />
+                        <Zap size={16} style={{ color: 'var(--warning)' }} />
                     </div>
                     <span className="billing-stat-value">{loading && connections.length === 0 ? '...' : uniqueConnectors}</span>
                 </div>
@@ -223,7 +223,7 @@ export const ConnectionsPage: React.FC = () => {
                                         <span className="reports-ws-name">{connector}</span>
                                         <span className="reports-ws-count">{items.length}</span>
                                         {groupErrors > 0 && (
-                                            <span className="status-badge" style={{ color: '#ef4444', background: 'rgba(239,68,68,0.1)', fontSize: '0.65rem', marginLeft: 4 }}>
+                                            <span className="status-badge" style={{ color: 'var(--danger-text)', background: 'color-mix(in srgb, var(--danger) 10%, transparent)', fontSize: '0.65rem', marginLeft: 4 }}>
                                                 <XCircle size={10} /> {groupErrors}
                                             </span>
                                         )}
@@ -248,10 +248,10 @@ export const ConnectionsPage: React.FC = () => {
                                                             <td className="billing-table-name">{conn.displayName}</td>
                                                             <td>
                                                                 <span className="status-badge" style={{
-                                                                    color: conn.overallStatus === 'Connected' ? '#10b981' : '#ef4444',
-                                                                    background: conn.overallStatus === 'Connected' ? 'rgba(16,185,129,0.08)' : 'rgba(239,68,68,0.08)',
-                                                                    border: `1px solid ${conn.overallStatus === 'Connected' ? 'rgba(16,185,129,0.45)' : 'rgba(239,68,68,0.45)'}`,
-                                                                    boxShadow: conn.overallStatus === 'Connected' ? '0 0 8px rgba(16,185,129,0.25)' : '0 0 8px rgba(239,68,68,0.25)',
+                                                                    color: conn.overallStatus === 'Connected' ? 'var(--success-text)' : 'var(--danger-text)',
+                                                                    background: conn.overallStatus === 'Connected' ? 'color-mix(in srgb, var(--success) 8%, transparent)' : 'color-mix(in srgb, var(--danger) 8%, transparent)',
+                                                                    border: `1px solid ${conn.overallStatus === 'Connected' ? 'color-mix(in srgb, var(--success) 45%, transparent)' : 'color-mix(in srgb, var(--danger) 45%, transparent)'}`,
+                                                                    boxShadow: conn.overallStatus === 'Connected' ? '0 0 8px color-mix(in srgb, var(--success) calc(var(--glow) * 0.25), transparent)' : '0 0 8px color-mix(in srgb, var(--danger) calc(var(--glow) * 0.25), transparent)',
                                                                 }}>
                                                                     {conn.overallStatus === 'Connected' ? <CheckCircle size={12} /> : <XCircle size={12} />}
                                                                     {conn.overallStatus}
@@ -271,7 +271,7 @@ export const ConnectionsPage: React.FC = () => {
                                                                         opacity: deletingId === conn.id ? 0.3 : 0.5,
                                                                         transition: 'all 0.15s',
                                                                     }}
-                                                                    onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = '#ef4444'; }}
+                                                                    onMouseEnter={e => { e.currentTarget.style.opacity = '1'; e.currentTarget.style.color = 'var(--danger)'; }}
                                                                     onMouseLeave={e => { e.currentTarget.style.opacity = '0.5'; e.currentTarget.style.color = 'var(--text-secondary)'; }}
                                                                 >
                                                                     {deletingId === conn.id ? <RefreshCw size={14} className="spin" /> : <Trash2 size={14} />}
@@ -312,7 +312,7 @@ export const ConnectionsPage: React.FC = () => {
                                     <a href={getConnectionUrl(selectedItem.id)}
                                         target="_blank" rel="noopener noreferrer"
                                         title="Mở trong Power Apps Portal"
-                                        style={{ color: '#a78bfa', lineHeight: 0 }}
+                                        style={{ color: 'var(--icon-purple)', lineHeight: 0 }}
                                     >
                                         <ExternalLink size={14} />
                                     </a>
@@ -328,8 +328,8 @@ export const ConnectionsPage: React.FC = () => {
                                     </div></div>
                                     <div className="detail-meta-item"><div className="meta-label">Status</div><div className="meta-value">
                                         <span className="status-badge" style={{
-                                            color: selectedItem.overallStatus === 'Connected' ? '#10b981' : '#ef4444',
-                                            background: selectedItem.overallStatus === 'Connected' ? 'rgba(16,185,129,0.1)' : 'rgba(239,68,68,0.1)',
+                                            color: selectedItem.overallStatus === 'Connected' ? 'var(--success-text)' : 'var(--danger-text)',
+                                            background: selectedItem.overallStatus === 'Connected' ? 'color-mix(in srgb, var(--success) 10%, transparent)' : 'color-mix(in srgb, var(--danger) 10%, transparent)',
                                         }}>
                                             {selectedItem.overallStatus === 'Connected' ? <CheckCircle size={12} /> : <XCircle size={12} />}
                                             {selectedItem.overallStatus}
@@ -356,15 +356,15 @@ export const ConnectionsPage: React.FC = () => {
                                         {selectedItem.statuses.map((s, i) => (
                                             <div key={i} style={{
                                                 padding: '8px 10px', borderRadius: 6, fontSize: '0.75rem',
-                                                background: s.status === 'Error' ? 'rgba(239,68,68,0.06)' : 'rgba(16,185,129,0.06)',
+                                                background: s.status === 'Error' ? 'color-mix(in srgb, var(--danger) 6%, transparent)' : 'color-mix(in srgb, var(--success) 6%, transparent)',
                                             }}>
                                                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: s.error ? 4 : 0 }}>
-                                                    {s.status === 'Connected' ? <CheckCircle size={12} style={{ color: '#10b981' }} /> : <XCircle size={12} style={{ color: '#ef4444' }} />}
+                                                    {s.status === 'Connected' ? <CheckCircle size={12} style={{ color: 'var(--success)' }} /> : <XCircle size={12} style={{ color: 'var(--danger)' }} />}
                                                     <span style={{ color: 'var(--text-primary)' }}>{s.status}</span>
                                                 </div>
                                                 {s.error && (
                                                     <div style={{ paddingLeft: 18, color: 'var(--text-secondary)', fontSize: '0.72rem' }}>
-                                                        <span style={{ color: '#ef4444' }}>{s.error.code}</span>: {s.error.message}
+                                                        <span style={{ color: 'var(--danger-text)' }}>{s.error.code}</span>: {s.error.message}
                                                     </div>
                                                 )}
                                             </div>

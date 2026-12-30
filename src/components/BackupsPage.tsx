@@ -10,17 +10,17 @@ import { powerPlatformAdminConfig } from '@/config/authConfig';
 import { useApiData } from '@/hooks/useApiData';
 
 const envTypeColors: Record<string, { color: string; bg: string }> = {
-    Production: { color: '#10b981', bg: 'rgba(16, 185, 129, 0.1)' },
-    Sandbox: { color: '#f59e0b', bg: 'rgba(245, 158, 11, 0.1)' },
-    Developer: { color: '#a78bfa', bg: 'rgba(167, 139, 250, 0.1)' },
-    Trial: { color: '#71717a', bg: 'rgba(113, 113, 122, 0.1)' },
-    Default: { color: '#3b82f6', bg: 'rgba(59, 130, 246, 0.1)' },
+    Production: { color: 'var(--success-text)', bg: 'color-mix(in srgb, var(--success) 10%, transparent)' },
+    Sandbox: { color: 'var(--warning-text)', bg: 'color-mix(in srgb, var(--warning) 10%, transparent)' },
+    Developer: { color: 'var(--icon-purple-text)', bg: 'color-mix(in srgb, var(--icon-purple) 10%, transparent)' },
+    Trial: { color: 'var(--text-muted)', bg: 'color-mix(in srgb, var(--text-muted) 10%, transparent)' },
+    Default: { color: 'var(--icon-blue-text)', bg: 'color-mix(in srgb, var(--icon-blue) 10%, transparent)' },
 };
 
 const stateIcons: Record<string, React.ReactNode> = {
-    Enabled: <CheckCircle size={14} style={{ color: '#10b981' }} />,
-    Ready: <CheckCircle size={14} style={{ color: '#10b981' }} />,
-    Disabled: <AlertTriangle size={14} style={{ color: '#ef4444' }} />,
+    Enabled: <CheckCircle size={14} style={{ color: 'var(--success)' }} />,
+    Ready: <CheckCircle size={14} style={{ color: 'var(--success)' }} />,
+    Disabled: <AlertTriangle size={14} style={{ color: 'var(--danger)' }} />,
 };
 
 const portalLinks = [
@@ -137,7 +137,7 @@ export const BackupsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Environments</span>
-                        <div className="billing-stat-icon" style={{ color: '#a78bfa', background: 'rgba(167, 139, 250, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--icon-purple)', background: 'color-mix(in srgb, var(--icon-purple) 10%, transparent)' }}>
                             <Server size={20} />
                         </div>
                     </div>
@@ -146,7 +146,7 @@ export const BackupsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Production</span>
-                        <div className="billing-stat-icon" style={{ color: '#10b981', background: 'rgba(16, 185, 129, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--success)', background: 'color-mix(in srgb, var(--success) 10%, transparent)' }}>
                             <HardDrive size={20} />
                         </div>
                     </div>
@@ -155,7 +155,7 @@ export const BackupsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Sandbox</span>
-                        <div className="billing-stat-icon" style={{ color: '#f59e0b', background: 'rgba(245, 158, 11, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--warning)', background: 'color-mix(in srgb, var(--warning) 10%, transparent)' }}>
                             <Database size={20} />
                         </div>
                     </div>
@@ -164,7 +164,7 @@ export const BackupsPage: React.FC = () => {
                 <div className="billing-stat-card">
                     <div className="billing-stat-header">
                         <span className="billing-stat-label">Retention</span>
-                        <div className="billing-stat-icon" style={{ color: '#3b82f6', background: 'rgba(59, 130, 246, 0.1)' }}>
+                        <div className="billing-stat-icon" style={{ color: 'var(--icon-blue)', background: 'color-mix(in srgb, var(--icon-blue) 10%, transparent)' }}>
                             <RefreshCw size={20} />
                         </div>
                     </div>

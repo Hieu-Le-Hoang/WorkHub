@@ -39,21 +39,21 @@ const variantConfig: Record<ConfirmVariant, {
 }> = {
     danger: {
         icon: <Trash2 size={22} />,
-        color: '#ef4444',
-        bg: 'rgba(239, 68, 68, 0.12)',
-        iconBg: 'rgba(239, 68, 68, 0.15)',
+        color: 'var(--danger-icon)',
+        bg: 'color-mix(in srgb, var(--danger) 12%, transparent)',
+        iconBg: 'color-mix(in srgb, var(--danger) 15%, transparent)',
     },
     warning: {
         icon: <AlertTriangle size={22} />,
-        color: '#f59e0b',
-        bg: 'rgba(245, 158, 11, 0.12)',
-        iconBg: 'rgba(245, 158, 11, 0.15)',
+        color: 'var(--warning)',
+        bg: 'color-mix(in srgb, var(--warning) 12%, transparent)',
+        iconBg: 'color-mix(in srgb, var(--warning) 15%, transparent)',
     },
     info: {
         icon: <Info size={22} />,
-        color: '#3b82f6',
-        bg: 'rgba(59, 130, 246, 0.12)',
-        iconBg: 'rgba(59, 130, 246, 0.15)',
+        color: 'var(--icon-blue)',
+        bg: 'color-mix(in srgb, var(--icon-blue) 12%, transparent)',
+        iconBg: 'color-mix(in srgb, var(--icon-blue) 15%, transparent)',
     },
 };
 
